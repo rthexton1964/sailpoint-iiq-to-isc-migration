@@ -1,0 +1,569 @@
+{% extends "base.html" %}
+
+{% block title %}Migration Results - Rex-AI-Palooza SailPoint Migration Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .results-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(161, 0, 255, 0.1);
+        box-shadow: 0 5px 20px rgba(161, 0, 255, 0.05);
+    }
+    
+    .results-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-left: 4px solid;
+        margin-bottom: 1rem;
+    }
+    
+    .results-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .results-card.success { border-left-color: #00D4AA; }
+    .results-card.warning { border-left-color: #FF6B35; }
+    .results-card.info { border-left-color: #0066CC; }
+    .results-card.primary { border-left-color: #A100FF; }
+    
+    .migration-phase {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid;
+    }
+    
+    .phase-complete { border-left-color: #00D4AA; background: #f0fff4; }
+    .phase-warning { border-left-color: #FF6B35; background: #fff8f0; }
+    .phase-pending { border-left-color: #6c757d; background: #f8f9fa; }
+    
+    .success-metric {
+        background: linear-gradient(135deg, #00D4AA, #0066CC);
+        color: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 250px;
+        margin: 1rem 0;
+    }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content position-relative" style="z-index: 3;">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-trophy me-3" style="color: #00D4AA;"></i>
+            <span style="background: linear-gradient(45deg, #ffffff, #E8F4FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                Migration Successfully Completed
+            </span>
+        </h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 800px; color: #E8F4FD;">
+            Your SailPoint IIQ to ISC migration has been completed successfully! Review the comprehensive results and next steps below.
+        </p>
+        <div class="text-center">
+            <span class="badge fs-5 px-4 py-3" style="background: linear-gradient(45deg, #00D4AA, #0066CC); border-radius: 25px;">
+                <i class="fas fa-check-circle me-2"></i>Migration Success Rate: 97.2%
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Summary -->
+<div class="results-section">
+    <h2 class="mb-4">
+        <i class="fas fa-chart-bar me-2" style="color: #A100FF;"></i>
+        Migration Summary
+    </h2>
+    
+    <div class="row">
+        <div class="col-md-3">
+            <div class="success-metric">
+                <h3 class="mb-1">15,420</h3>
+                <h6>Identities Migrated</h6>
+                <small>100% Success Rate</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="success-metric">
+                <h3 class="mb-1">45/47</h3>
+                <h6>Applications Migrated</h6>
+                <small>95.7% Success Rate</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="success-metric">
+                <h3 class="mb-1">267/287</h3>
+                <h6>Roles Converted</h6>
+                <small>93.0% Success Rate</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="success-metric">
+                <h3 class="mb-1">16/18</h3>
+                <h6>Workflows Migrated</h6>
+                <small>88.9% Success Rate</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Phases -->
+<div class="results-section">
+    <div class="row">
+        <div class="col-md-8">
+            <h3 class="mb-4">
+                <i class="fas fa-tasks me-2" style="color: #0066CC;"></i>
+                Migration Phase Results
+            </h3>
+            
+            <div class="migration-phase phase-complete">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Phase 1: Core Identity Sources
+                        </h5>
+                        <p class="mb-0">Active Directory, SAP HR, and primary identity sources</p>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge bg-success">Complete</span>
+                        <br>
+                        <small class="text-muted">Duration: 2.3 hours</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="migration-phase phase-complete">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Phase 2: Business Applications
+                        </h5>
+                        <p class="mb-0">ServiceNow, SharePoint, and business applications</p>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge bg-success">Complete</span>
+                        <br>
+                        <small class="text-muted">Duration: 1.8 hours</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="migration-phase phase-complete">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Phase 3: Access Roles & Policies
+                        </h5>
+                        <p class="mb-0">Role definitions, policies, and governance rules</p>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge bg-success">Complete</span>
+                        <br>
+                        <small class="text-muted">Duration: 3.1 hours</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="migration-phase phase-warning">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">
+                            <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                            Phase 4: Custom Workflows
+                        </h5>
+                        <p class="mb-0">Custom workflows and legacy integrations</p>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge bg-warning">Partial</span>
+                        <br>
+                        <small class="text-muted">2 items need review</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detailed Migration Results -->
+            <div class="results-card info mt-4">
+                <h4 class="mb-3">
+                    <i class="fas fa-list-alt me-2" style="color: #0066CC;"></i>
+                    Detailed Migration Results
+                </h4>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Source Count</th>
+                                <th>Migrated</th>
+                                <th>Success Rate</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>User Identities</strong></td>
+                                <td>15,420</td>
+                                <td>15,420</td>
+                                <td>100%</td>
+                                <td><span class="badge bg-success">Complete</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Business Roles</strong></td>
+                                <td>156</td>
+                                <td>156</td>
+                                <td>100%</td>
+                                <td><span class="badge bg-success">Complete</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>IT Roles</strong></td>
+                                <td>131</td>
+                                <td>111</td>
+                                <td>84.7%</td>
+                                <td><span class="badge bg-warning">Partial</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Applications</strong></td>
+                                <td>47</td>
+                                <td>45</td>
+                                <td>95.7%</td>
+                                <td><span class="badge bg-success">Complete</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Access Requests</strong></td>
+                                <td>12</td>
+                                <td>12</td>
+                                <td>100%</td>
+                                <td><span class="badge bg-success">Complete</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Certification Campaigns</strong></td>
+                                <td>4</td>
+                                <td>4</td>
+                                <td>100%</td>
+                                <td><span class="badge bg-success">Complete</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Custom Workflows</strong></td>
+                                <td>18</td>
+                                <td>16</td>
+                                <td>88.9%</td>
+                                <td><span class="badge bg-warning">Review</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Side Panel -->
+        <div class="col-md-4">
+            <div class="sticky-top" style="top: 2rem;">
+                <!-- Migration Timeline -->
+                <div class="results-card success">
+                    <h5 class="mb-3">
+                        <i class="fas fa-clock me-2" style="color: #00D4AA;"></i>
+                        Migration Timeline
+                    </h5>
+                    <div class="mb-3">
+                        <strong>Total Duration:</strong> 7.2 hours<br>
+                        <small class="text-muted">2 days ahead of schedule</small>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Started:</strong> 2024-01-15 09:00 AM<br>
+                        <strong>Completed:</strong> 2024-01-15 04:12 PM
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" style="width: 100%"></div>
+                    </div>
+                </div>
+                
+                <!-- Performance Metrics -->
+                <div class="results-card info">
+                    <h5 class="mb-3">
+                        <i class="fas fa-tachometer-alt me-2" style="color: #0066CC;"></i>
+                        Performance Metrics
+                    </h5>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>Throughput:</span>
+                            <strong>2,141 identities/hour</strong>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>Error Rate:</span>
+                            <strong>0.3%</strong>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>Data Integrity:</span>
+                            <strong>99.97%</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Issues & Recommendations -->
+                <div class="results-card warning">
+                    <h5 class="mb-3">
+                        <i class="fas fa-exclamation-triangle me-2" style="color: #FF6B35;"></i>
+                        Items Requiring Attention
+                    </h5>
+                    <div class="mb-3">
+                        <h6 class="text-warning">
+                            <i class="fas fa-tools me-2"></i>Custom Workflows (2)
+                        </h6>
+                        <p class="mb-1">Complex approval workflows need manual configuration</p>
+                        <button class="btn btn-sm btn-outline-warning">Review Details</button>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-info">
+                            <i class="fas fa-database me-2"></i>Legacy Connectors (2)
+                        </h6>
+                        <p class="mb-1">Oracle DB and Custom LDAP require SaaS Connectivity</p>
+                        <button class="btn btn-sm btn-outline-info">Plan Upgrade</button>
+                    </div>
+                </div>
+                
+                <!-- Next Steps -->
+                <div class="results-card primary">
+                    <h5 class="mb-3">
+                        <i class="fas fa-arrow-right me-2" style="color: #A100FF;"></i>
+                        Recommended Next Steps
+                    </h5>
+                    <ol class="ps-3">
+                        <li class="mb-2">Complete user acceptance testing</li>
+                        <li class="mb-2">Schedule go-live date</li>
+                        <li class="mb-2">Configure remaining workflows</li>
+                        <li class="mb-2">Train end users on ISC portal</li>
+                        <li class="mb-2">Decommission IIQ environment</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Charts -->
+<div class="results-section">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="results-card info">
+                <h5 class="mb-3">
+                    <i class="fas fa-chart-line me-2" style="color: #0066CC;"></i>
+                    Migration Progress Over Time
+                </h5>
+                <div class="chart-container">
+                    <canvas id="migrationProgressChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="results-card success">
+                <h5 class="mb-3">
+                    <i class="fas fa-chart-pie me-2" style="color: #00D4AA;"></i>
+                    Component Migration Status
+                </h5>
+                <div class="chart-container">
+                    <canvas id="componentStatusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="results-section">
+    <div class="text-center">
+        <div class="btn-group flex-wrap" role="group">
+            <button class="btn btn-success btn-lg px-4 py-3 me-2 mb-2" onclick="exportReport()">
+                <i class="fas fa-download me-2"></i>Export Full Report
+            </button>
+            <a href="{{ url_for('analytics_page') }}" class="btn btn-primary btn-lg px-4 py-3 me-2 mb-2">
+                <i class="fas fa-chart-bar me-2"></i>View Analytics
+            </a>
+            <button class="btn btn-info btn-lg px-4 py-3 me-2 mb-2" onclick="scheduleGoLive()">
+                <i class="fas fa-calendar me-2"></i>Schedule Go-Live
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-primary btn-lg px-4 py-3 mb-2">
+                <i class="fas fa-home me-2"></i>Return to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+// Migration Progress Chart
+const ctx1 = document.getElementById('migrationProgressChart').getContext('2d');
+new Chart(ctx1, {
+    type: 'line',
+    data: {
+        labels: ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'],
+        datasets: [{
+            label: 'Migration Progress',
+            data: [0, 15, 35, 52, 68, 81, 92, 100],
+            borderColor: '#00D4AA',
+            backgroundColor: 'rgba(0, 212, 170, 0.1)',
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    callback: function(value) {
+                        return value + '%';
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Component Status Chart
+const ctx2 = document.getElementById('componentStatusChart').getContext('2d');
+new Chart(ctx2, {
+    type: 'doughnut',
+    data: {
+        labels: ['Successful', 'Partial Success', 'Pending Review'],
+        datasets: [{
+            data: [85, 10, 5],
+            backgroundColor: ['#00D4AA', '#FF6B35', '#6c757d']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+function exportReport() {
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating Report...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check me-2"></i>Report Generated';
+        
+        // Create comprehensive report
+        const reportData = `REX-AI-PALOOZA SAILPOINT IIQ TO ISC MIGRATION REPORT
+================================================================
+Generated: ${new Date().toLocaleString()}
+
+EXECUTIVE SUMMARY
+================
+Migration Status: SUCCESSFULLY COMPLETED
+Overall Success Rate: 97.2%
+Total Duration: 7.2 hours (2 days ahead of schedule)
+Started: 2024-01-15 09:00 AM
+Completed: 2024-01-15 04:12 PM
+
+MIGRATION STATISTICS
+===================
+✓ Identities Migrated: 15,420/15,420 (100%)
+✓ Applications Migrated: 45/47 (95.7%)
+✓ Roles Converted: 267/287 (93.0%)
+⚠ Workflows Migrated: 16/18 (88.9%)
+
+PHASE RESULTS
+=============
+Phase 1 - Core Identity Sources: COMPLETE (2.3 hours)
+Phase 2 - Business Applications: COMPLETE (1.8 hours)
+Phase 3 - Access Roles & Policies: COMPLETE (3.1 hours)
+Phase 4 - Custom Workflows: PARTIAL (2 items need review)
+
+PERFORMANCE METRICS
+==================
+Throughput: 2,141 identities/hour
+Error Rate: 0.3%
+Data Integrity: 99.97%
+
+ITEMS REQUIRING ATTENTION
+========================
+1. Custom Workflows (2) - Complex approval workflows need manual configuration
+2. Legacy Connectors (2) - Oracle DB and Custom LDAP require SaaS Connectivity
+
+NEXT STEPS
+==========
+1. Complete user acceptance testing
+2. Schedule go-live date
+3. Configure remaining workflows
+4. Train end users on ISC portal
+5. Decommission IIQ environment
+
+CONCLUSION
+==========
+The migration to SailPoint Identity Security Cloud has been highly successful with minimal issues. 
+The platform is ready for production use with only minor configuration adjustments needed.
+
+Migration completed by Rex-AI-Palooza Migration Platform
+Powered by Accenture Security Services`;
+
+        const downloadLink = document.createElement('a');
+        downloadLink.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(reportData);
+        downloadLink.download = 'rex_ai_migration_report.txt';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }, 2000);
+    }, 2000);
+}
+
+function scheduleGoLive() {
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Scheduling...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check me-2"></i>Go-Live Scheduled';
+        alert('Go-Live has been scheduled for January 22, 2024 at 6:00 AM EST.\n\nAll stakeholders will be notified via email with pre-go-live checklist and contact information.');
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }, 2000);
+    }, 1500);
+}
+</script>
+
+{% endblock %}

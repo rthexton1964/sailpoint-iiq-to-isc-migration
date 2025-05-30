@@ -1,0 +1,1676 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Rex-AI-Palooza SailPoint Migration Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .analytics-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(161, 0, 255, 0.1);
+        box-shadow: 0 5px 20px rgba(161, 0, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .analytics-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-left: 4px solid;
+        margin-bottom: 1rem;
+        height: 100%;
+    }
+    
+    .analytics-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .analytics-card.discovery { border-left-color: #A100FF; }
+    .analytics-card.migration { border-left-color: #0066CC; }
+    .analytics-card.compliance { border-left-color: #FF6B35; }
+    .analytics-card.performance { border-left-color: #00D4AA; }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        margin: 1rem 0;
+    }
+    
+    .metric-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9em;
+        margin: 0.25rem;
+        display: inline-block;
+    }
+    
+    .metric-success {
+        background: linear-gradient(45deg, #00D4AA, #0066CC);
+        color: white;
+    }
+    
+    .metric-warning {
+        background: linear-gradient(45deg, #FF6B35, #A100FF);
+        color: white;
+    }
+    
+    .metric-info {
+        background: linear-gradient(45deg, #0066CC, #A100FF);
+        color: white;
+    }
+    
+    .trend-up {
+        color: #00D4AA;
+    }
+    
+    .trend-down {
+        color: #FF6B35;
+    }
+    
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .text-gradient {
+        background: linear-gradient(45deg, #A100FF, #0066CC);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .analytics-card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease;
+    }
+    
+    .analytics-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    
+    .analytics-card.discovery {
+        border-left: 4px solid #A100FF;
+    }
+    
+    .analytics-card.migration {
+        border-left: 4px solid #0066CC;
+    }
+    
+    .analytics-card.compliance {
+        border-left: 4px solid #FF6B35;
+    }
+    
+    .analytics-card.performance {
+        border-left: 4px solid #00D4AA;
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        margin: 20px 0;
+    }
+    
+    .metric-success {
+        background: #d4edda;
+        color: #155724;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        margin-right: 8px;
+    }
+    
+    .metric-info {
+        background: #d1ecf1;
+        color: #0c5460;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        margin-right: 8px;
+    }
+    
+    .metric-warning {
+        background: #fff3cd;
+        color: #856404;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        margin-right: 8px;
+    }
+
+    /* Timeline Styles */
+    .timeline-container {
+        position: relative;
+        padding: 20px 0;
+    }
+    
+    .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(to bottom, #A100FF, #0066CC, #00D4AA, #FF6B35, #17a2b8);
+        border-radius: 2px;
+    }
+    
+    .timeline-item {
+        position: relative;
+        margin-bottom: 40px;
+        padding-left: 80px;
+    }
+    
+    .timeline-marker {
+        position: absolute;
+        left: 0;
+        top: 20px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        z-index: 2;
+    }
+    
+    .timeline-content {
+        position: relative;
+    }
+    
+    .timeline-item.completed .timeline-marker {
+        background: linear-gradient(45deg, #28a745, #20c997);
+    }
+    
+    .timeline-item.active .timeline-marker {
+        background: linear-gradient(45deg, #ffc107, #fd7e14);
+        animation: pulse 2s infinite;
+    }
+    
+    .timeline-item.upcoming .timeline-marker {
+        background: linear-gradient(45deg, #6c757d, #adb5bd);
+    }
+    
+    .timeline-item.future .timeline-marker {
+        background: linear-gradient(45deg, #17a2b8, #007bff);
+    }
+    
+    @keyframes pulse {
+        0% { box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+        50% { box-shadow: 0 4px 20px rgba(255,193,7,0.4); }
+        100% { box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+    }
+    
+    .timeline-item .card {
+        margin-top: 10px;
+        transition: transform 0.2s ease;
+    }
+    
+    .timeline-item .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    .risk-item, .dependency-item {
+        transition: background-color 0.2s ease;
+    }
+    
+    .risk-item:hover, .dependency-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .timeline-content .progress {
+        border-radius: 10px;
+    }
+    
+    .timeline-content .progress-bar {
+        border-radius: 10px;
+    }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content position-relative" style="z-index: 3;">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-chart-line me-3" style="color: #FF6B35;"></i>
+            <span style="background: linear-gradient(45deg, #ffffff, #E8F4FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                Migration Analytics Dashboard
+            </span>
+        </h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 800px; color: #E8F4FD;">
+            Comprehensive analytics and insights for your SailPoint IIQ to ISC migration journey with real-time monitoring and predictive intelligence.
+        </p>
+    </div>
+</div>
+
+<!-- Key Performance Indicators -->
+<div class="analytics-section">
+    <h2 class="mb-4">
+        <i class="fas fa-tachometer-alt me-2" style="color: #A100FF;"></i>
+        Migration Performance KPIs
+    </h2>
+    
+    <div class="row">
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="analytics-card discovery text-center">
+                <div class="mb-3">
+                    <i class="fas fa-search" style="font-size: 2.5em; color: #A100FF;"></i>
+                </div>
+                <h3 style="color: #A100FF;">15,420</h3>
+                <h6>Identities Discovered</h6>
+                <div class="mt-3">
+                    <span class="trend-up">
+                        <i class="fas fa-arrow-up me-1"></i>+2.3%
+                    </span>
+                    <small class="text-muted">vs last scan</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="analytics-card migration text-center">
+                <div class="mb-3">
+                    <i class="fas fa-exchange-alt" style="font-size: 2.5em; color: #0066CC;"></i>
+                </div>
+                <h3 style="color: #0066CC;">97.2%</h3>
+                <h6>Migration Success Rate</h6>
+                <div class="mt-3">
+                    <span class="trend-up">
+                        <i class="fas fa-arrow-up me-1"></i>+0.8%
+                    </span>
+                    <small class="text-muted">vs benchmark</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="analytics-card compliance text-center">
+                <div class="mb-3">
+                    <i class="fas fa-shield-alt" style="font-size: 2.5em; color: #FF6B35;"></i>
+                </div>
+                <h3 style="color: #FF6B35;">94.7%</h3>
+                <h6>Compliance Score</h6>
+                <div class="mt-3">
+                    <span class="trend-up">
+                        <i class="fas fa-arrow-up me-1"></i>+1.2%
+                    </span>
+                    <small class="text-muted">improved</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="analytics-card performance text-center">
+                <div class="mb-3">
+                    <i class="fas fa-clock" style="font-size: 2.5em; color: #00D4AA;"></i>
+                </div>
+                <h3 style="color: #00D4AA;">2.4h</h3>
+                <h6>Avg Migration Time</h6>
+                <div class="mt-3">
+                    <span class="trend-down">
+                        <i class="fas fa-arrow-down me-1"></i>-12%
+                    </span>
+                    <small class="text-muted">faster</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analytics Dashboard Grid -->
+<div class="analytics-section">
+    <div class="dashboard-grid">
+        <!-- Migration Progress Chart -->
+        <div class="analytics-card migration">
+            <h5 class="mb-3">
+                <i class="fas fa-chart-area me-2" style="color: #0066CC;"></i>
+                Migration Progress Timeline
+            </h5>
+            <div class="chart-container">
+                <canvas id="migrationProgressChart"></canvas>
+            </div>
+            <div class="mt-3">
+                <span class="metric-success">Phase 3 Complete</span>
+                <span class="metric-info">Phase 4 In Progress</span>
+            </div>
+        </div>
+        
+        <!-- Identity Distribution -->
+        <div class="analytics-card discovery">
+            <h5 class="mb-3">
+                <i class="fas fa-users me-2" style="color: #A100FF;"></i>
+                Identity Distribution Analysis
+            </h5>
+            <div class="chart-container">
+                <canvas id="identityDistributionChart"></canvas>
+            </div>
+            <div class="mt-3">
+                <span class="metric-success">Employees: 78%</span>
+                <span class="metric-info">Contractors: 15%</span>
+                <span class="metric-warning">Others: 7%</span>
+            </div>
+        </div>
+        
+        <!-- Risk Assessment -->
+        <div class="analytics-card compliance">
+            <h5 class="mb-3">
+                <i class="fas fa-exclamation-triangle me-2" style="color: #FF6B35;"></i>
+                Risk Assessment Matrix
+            </h5>
+            <div class="row text-center">
+                <div class="col-6 mb-3">
+                    <h4 style="color: #00D4AA;">23</h4>
+                    <small>Low Risk</small>
+                </div>
+                <div class="col-6 mb-3">
+                    <h4 style="color: #FF6B35;">8</h4>
+                    <small>Medium Risk</small>
+                </div>
+                <div class="col-6">
+                    <h4 style="color: #dc3545;">2</h4>
+                    <small>High Risk</small>
+                </div>
+                <div class="col-6">
+                    <h4 style="color: #A100FF;">1</h4>
+                    <small>Critical</small>
+                </div>
+            </div>
+            <div class="mt-3">
+                <span class="metric-warning">Action Required: 3 items</span>
+            </div>
+        </div>
+        
+        <!-- Performance Metrics -->
+        <div class="analytics-card performance">
+            <h5 class="mb-3">
+                <i class="fas fa-tachometer-alt me-2" style="color: #00D4AA;"></i>
+                Performance Metrics
+            </h5>
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>API Response Time</span>
+                    <strong>124ms</strong>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar" style="width: 75%; background: linear-gradient(45deg, #00D4AA, #0066CC);"></div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Data Sync Rate</span>
+                    <strong>98.7%</strong>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar" style="width: 98%; background: linear-gradient(45deg, #00D4AA, #0066CC);"></div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Error Rate</span>
+                    <strong>0.3%</strong>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar" style="width: 3%; background: linear-gradient(45deg, #FF6B35, #dc3545);"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Roadmap Section -->
+<div class="container-fluid mt-5" id="roadmap-section">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="text-gradient">
+                    <i class="fas fa-route me-2"></i>
+                    Migration Roadmap & Strategic Timeline
+                </h4>
+                <div>
+                    <button class="btn btn-outline-primary me-2" onclick="exportRoadmap()">
+                        <i class="fas fa-download me-1"></i>Export Roadmap
+                    </button>
+                    <button class="btn btn-primary" onclick="customizeRoadmap()">
+                        <i class="fas fa-cog me-1"></i>Customize Timeline
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Timeline Overview -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Overall Timeline Progress</h5>
+                        <span class="badge bg-success px-3 py-2">2 Days Ahead of Schedule</span>
+                    </div>
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar" style="width: 87%; background: linear-gradient(90deg, #A100FF, #0066CC, #00D4AA);">
+                            87% Complete
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h6 class="text-muted">Total Duration</h6>
+                            <p class="h5 text-primary">8 Weeks</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="text-muted">Completed Phases</h6>
+                            <p class="h5 text-success">3 / 5</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="text-muted">Time Remaining</h6>
+                            <p class="h5 text-warning">{{ phase_dates.days_remaining }} days</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="text-muted">Go-Live Date</h6>
+                            <p class="h5 text-info">{{ phase_dates.go_live_date }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Detailed Phase Timeline -->
+    <div class="row">
+        <div class="col-12">
+            <div class="timeline-container">
+                
+                <!-- Phase 1: Discovery & Assessment -->
+                <div class="timeline-item completed">
+                    <div class="timeline-marker bg-success">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="card border-success">
+                            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    Phase 1: Discovery & Assessment
+                                </h6>
+                                <span class="badge bg-light text-success">Completed</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Duration:</strong> Week 1 ({{ phase_dates.phase1_range }})</p>
+                                        <p><strong>Completion:</strong> {{ phase_dates.phase1_end }} (1 day early)</p>
+                                        <p class="mb-3"><strong>Key Deliverables:</strong></p>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-check text-success me-2"></i>IIQ Environment Analysis</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Application Discovery (47 applications)</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Identity & Role Inventory (12,847 identities)</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Risk Assessment & Compliance Review</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Achievements:</h6>
+                                        <div class="mb-2">
+                                            <span class="badge bg-success me-1">47</span> Applications Discovered
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-info me-1">12,847</span> Identities Cataloged
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-warning me-1">234</span> Roles Identified
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-primary me-1">98%</span> Compatibility Score
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phase 2: Identity Migration -->
+                <div class="timeline-item completed">
+                    <div class="timeline-marker bg-success">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="card border-success">
+                            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    Phase 2: Identity Migration
+                                </h6>
+                                <span class="badge bg-light text-success">Completed</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Duration:</strong> Week 2 ({{ phase_dates.phase2_range }})</p>
+                                        <p><strong>Completion:</strong> {{ phase_dates.phase2_end }} (1 day early)</p>
+                                        <p class="mb-3"><strong>Key Activities:</strong></p>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-check text-success me-2"></i>Identity Profile Migration</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Attribute Mapping & Transformation</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Access History Preservation</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Data Validation & Cleanup</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Migration Results:</h6>
+                                        <div class="mb-2">
+                                            <span class="badge bg-success me-1">12,847</span> Identities Migrated
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-info me-1">99.7%</span> Success Rate
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-warning me-1">37</span> Manual Reviews Required
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-primary me-1">0</span> Data Loss Incidents
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phase 3: Role Conversion -->
+                <div class="timeline-item active">
+                    <div class="timeline-marker bg-warning">
+                        <i class="fas fa-user-tag"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="card border-warning">
+                            <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-clock me-2"></i>
+                                    Phase 3: Role Conversion & Optimization
+                                </h6>
+                                <span class="badge bg-primary">In Progress</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Duration:</strong> Week 3 ({{ phase_dates.phase3_range }})</p>
+                                        <p><strong>Expected Completion:</strong> {{ phase_dates.phase3_end }} (2 days early)</p>
+                                        <p class="mb-3"><strong>Current Activities:</strong></p>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-check text-success me-2"></i>Business Role Analysis</li>
+                                            <li><i class="fas fa-spinner fa-spin text-primary me-2"></i>Access Profile Creation</li>
+                                            <li><i class="fas fa-clock text-warning me-2"></i>Entitlement Aggregation</li>
+                                            <li><i class="fas fa-clock text-muted me-2"></i>Role Mining & Optimization</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Progress Status:</h6>
+                                        <div class="progress mb-2" style="height: 20px;">
+                                            <div class="progress-bar bg-warning" style="width: 73%">73% Complete</div>
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-success me-1">171</span> Roles Converted
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-warning me-1">63</span> In Progress
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-info me-1">89%</span> Automation Rate
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-sm btn-warning me-2" onclick="viewPhaseDetails(3)">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="acceleratePhase(3)">
+                                        <i class="fas fa-rocket me-1"></i>Accelerate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phase 4: Workflow Migration -->
+                <div class="timeline-item upcoming">
+                    <div class="timeline-marker bg-secondary">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="card border-secondary">
+                            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-calendar-plus me-2"></i>
+                                    Phase 4: Workflow & Policy Migration
+                                </h6>
+                                <span class="badge bg-light text-secondary">Upcoming</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Scheduled Start:</strong> {{ phase_dates.phase4_start }}</p>
+                                        <p><strong>Estimated Completion:</strong> {{ phase_dates.phase4_end }}</p>
+                                        <p class="mb-3"><strong>Planned Activities:</strong></p>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-circle text-muted me-2"></i>Workflow Analysis & Mapping</li>
+                                            <li><i class="fas fa-circle text-muted me-2"></i>Approval Process Configuration</li>
+                                            <li><i class="fas fa-circle text-muted me-2"></i>Policy Rule Migration</li>
+                                            <li><i class="fas fa-circle text-muted me-2"></i>Business Logic Validation</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Scope & Preparation:</h6>
+                                        <div class="mb-2">
+                                            <span class="badge bg-info me-1">47</span> Workflows Identified
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-primary me-1">23</span> Approval Processes
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-success me-1">156</span> Policy Rules
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-warning me-1">12</span> Custom Integrations
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-sm btn-outline-secondary me-2" onclick="viewPhaseDetails(4)">
+                                        <i class="fas fa-eye me-1"></i>View Preparation
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="startEarly(4)">
+                                        <i class="fas fa-play me-1"></i>Start Early
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phase 5: Go-Live & Validation -->
+                <div class="timeline-item future">
+                    <div class="timeline-marker bg-info">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="card border-info">
+                            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-flag-checkered me-2"></i>
+                                    Phase 5: Go-Live & Production Validation
+                                </h6>
+                                <span class="badge bg-light text-info">Scheduled</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Scheduled Start:</strong> {{ phase_dates.phase5_start }}</p>
+                                        <p><strong>Go-Live Date:</strong> {{ phase_dates.go_live_date }}</p>
+                                        <p class="mb-3"><strong>Final Activities:</strong></p>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-circle text-muted me-2"></i>Production Cutover</li>
+                                            <li><i class="fas fa-circle text-muted me-2"></i>User Acceptance Testing</li>
+                                            <li><i class="fas fa-circle text-muted me-2"></i>Performance Validation</li>
+                                            <li><i class="fas fa-circle text-muted me-2"></i>Knowledge Transfer & Training</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Go-Live Checklist:</h6>
+                                        <div class="mb-2">
+                                            <span class="badge bg-info me-1">24/7</span> Support Ready
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-success me-1">98%</span> Test Coverage
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-warning me-1">127</span> Staff Trained
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge bg-primary me-1">100%</span> Rollback Plan Ready
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-sm btn-outline-info me-2" onclick="viewPhaseDetails(5)">
+                                        <i class="fas fa-eye me-1"></i>View Go-Live Plan
+                                    </button>
+                                    <button class="btn btn-sm btn-success" onclick="scheduleGoLive()">
+                                        <i class="fas fa-calendar-check me-1"></i>Schedule Go-Live
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Risk Mitigation & Dependencies -->
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0">
+                        <i class="fas fa-shield-alt text-warning me-2"></i>
+                        Risk Mitigation Strategy
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="risk-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="text-danger mb-0">High Priority Risks</h6>
+                            <span class="badge bg-danger">2 Active</span>
+                        </div>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-1"><i class="fas fa-exclamation-triangle text-danger me-2"></i>Oracle DB connectivity issues</li>
+                            <li><i class="fas fa-exclamation-triangle text-danger me-2"></i>Custom connector compatibility</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="risk-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="text-warning mb-0">Medium Priority Risks</h6>
+                            <span class="badge bg-warning">5 Monitoring</span>
+                        </div>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-1"><i class="fas fa-exclamation-circle text-warning me-2"></i>Role mapping complexity</li>
+                            <li class="mb-1"><i class="fas fa-exclamation-circle text-warning me-2"></i>Performance optimization</li>
+                            <li><i class="fas fa-exclamation-circle text-warning me-2"></i>User training schedule</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn btn-outline-danger btn-sm" onclick="viewFullRiskRegister()">
+                        <i class="fas fa-list me-1"></i>View Full Risk Register
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0">
+                        <i class="fas fa-link text-info me-2"></i>
+                        Critical Dependencies
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="dependency-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="text-success mb-0">On Track</h6>
+                            <span class="badge bg-success">7 Dependencies</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Network infrastructure ready</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Security approvals obtained</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Backup systems configured</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dependency-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="text-warning mb-0">At Risk</h6>
+                            <span class="badge bg-warning">2 Dependencies</span>
+                        </div>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-1"><i class="fas fa-clock text-warning me-2"></i>UAT environment approval</li>
+                            <li><i class="fas fa-clock text-warning me-2"></i>Change management window</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn btn-outline-info btn-sm" onclick="viewDependencyMatrix()">
+                        <i class="fas fa-project-diagram me-1"></i>View Dependency Matrix
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Migration Progress Chart
+const ctx1 = document.getElementById('migrationProgressChart').getContext('2d');
+new Chart(ctx1, {
+    type: 'line',
+    data: {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+        datasets: [{
+            label: 'Migration Progress',
+            data: [15, 32, 48, 67, 82, 97],
+            borderColor: '#A100FF',
+            backgroundColor: 'rgba(161, 0, 255, 0.1)',
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+
+// Identity Distribution Chart
+const ctx2 = document.getElementById('identityDistributionChart').getContext('2d');
+new Chart(ctx2, {
+    type: 'doughnut',
+    data: {
+        labels: ['Employees', 'Contractors', 'Service Accounts', 'Others'],
+        datasets: [{
+            data: [78, 15, 5, 2],
+            backgroundColor: ['#A100FF', '#0066CC', '#FF6B35', '#00D4AA']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Migration Stages Chart
+const ctx3 = document.getElementById('migrationStagesChart').getContext('2d');
+new Chart(ctx3, {
+    type: 'bar',
+    data: {
+        labels: ['Discovery', 'Analysis', 'Mapping', 'Conversion', 'Validation', 'Deployment'],
+        datasets: [{
+            label: 'Completion %',
+            data: [100, 100, 95, 78, 45, 23],
+            backgroundColor: [
+                '#00D4AA',
+                '#00D4AA', 
+                '#A100FF',
+                '#0066CC',
+                '#FF6B35',
+                '#dc3545'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+
+function applyOptimization() {
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Applying...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>Applied';
+        btn.className = 'btn btn-sm btn-success';
+        
+        // Show success notification
+        showNotification('Optimization Applied', 'Batch size optimization has been applied. Identity sync performance improved by 15%.', 'success');
+        
+        // Update the recommendation text
+        const parent = btn.closest('.analytics-card');
+        const description = parent.querySelector('p');
+        description.innerHTML = '<strong>✓ Applied:</strong> Batch size optimized. Performance improved by 15%.';
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.className = 'btn btn-sm btn-outline-primary';
+            btn.disabled = false;
+            description.innerHTML = 'Identity sync performance can be improved by 15% with batch size optimization.';
+        }, 5000);
+    }, 2000);
+}
+
+function reviewCompliance() {
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Reviewing...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>Reviewed';
+        btn.className = 'btn btn-sm btn-success';
+        
+        // Show detailed compliance modal
+        showDetailedModal('Privileged Account Review', `
+            <div class="alert alert-warning">
+                <h6><i class="fas fa-exclamation-triangle me-2"></i>3 Privileged Accounts Requiring Review</h6>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Account</th><th>Last Review</th><th>Risk Level</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>admin_sap_prod</strong></td>
+                            <td>120 days ago</td>
+                            <td><span class="badge bg-danger">High</span></td>
+                            <td><button class="btn btn-sm btn-primary" onclick="certifyAccount('admin_sap_prod')">Certify</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>service_backup</strong></td>
+                            <td>95 days ago</td>
+                            <td><span class="badge bg-warning">Medium</span></td>
+                            <td><button class="btn btn-sm btn-primary" onclick="certifyAccount('service_backup')">Certify</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>admin_oracle_db</strong></td>
+                            <td>87 days ago</td>
+                            <td><span class="badge bg-warning">Medium</span></td>
+                            <td><button class="btn btn-sm btn-primary" onclick="certifyAccount('admin_oracle_db')">Certify</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3">
+                <button class="btn btn-warning me-2" onclick="escalateToManager()">Escalate to Manager</button>
+                <button class="btn btn-success" onclick="scheduleReview()">Schedule Review</button>
+            </div>
+        `);
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.className = 'btn btn-sm btn-outline-warning';
+            btn.disabled = false;
+        }, 5000);
+    }, 1500);
+}
+
+function viewPerformanceDetails() {
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Loading...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        showDetailedModal('Performance Improvement Details', `
+            <div class="alert alert-success">
+                <h6><i class="fas fa-chart-line me-2"></i>Migration Efficiency Improved by 12%</h6>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>AI Optimizations Applied:</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Parallel processing enabled</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Batch size optimization</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Memory usage optimization</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Connection pooling improved</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6>Performance Metrics:</h6>
+                    <div class="mb-2">
+                        <small>Before: 1,870 identities/hour</small><br>
+                        <small>After: 2,094 identities/hour</small><br>
+                        <strong class="text-success">+12% improvement</strong>
+                    </div>
+                    <div class="mb-2">
+                        <small>Error rate reduced: 0.8% → 0.3%</small>
+                    </div>
+                    <div class="mb-2">
+                        <small>Memory usage: -15%</small>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button class="btn btn-primary me-2" onclick="exportPerformanceReport()">Export Report</button>
+                <button class="btn btn-info" onclick="scheduleOptimization()">Schedule More Optimizations</button>
+            </div>
+        `);
+        
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }, 1000);
+}
+
+function viewMigrationSchedule() {
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Loading...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        showDetailedModal('Migration Schedule & Timeline', `
+            <div class="alert alert-info">
+                <h6><i class="fas fa-clock me-2"></i>87% Complete - 2 Days Ahead of Schedule</h6>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Phase</th><th>Original Date</th><th>Predicted Date</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-success">
+                            <td>Phase 1: Discovery</td>
+                            <td>May 30, 2025</td>
+                            <td>Jun 5, 2025</td>
+                            <td><span class="badge bg-success">Complete</span></td>
+                        </tr>
+                        <tr class="table-success">
+                            <td>Phase 2: Identity Migration</td>
+                            <td>Jun 6, 2025</td>
+                            <td>Jun 12, 2025</td>
+                            <td><span class="badge bg-success">Complete</span></td>
+                        </tr>
+                        <tr class="table-warning">
+                            <td>Phase 3: Role Conversion</td>
+                            <td>Jun 13, 2025</td>
+                            <td>Jun 19, 2025</td>
+                            <td><span class="badge bg-warning">In Progress</span></td>
+                        </tr>
+                        <tr>
+                            <td>Phase 4: Workflow Migration</td>
+                            <td>Jun 20, 2025</td>
+                            <td>Jun 26, 2025</td>
+                            <td><span class="badge bg-secondary">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>Phase 5: Go-Live</td>
+                            <td>Jun 27, 2025</td>
+                            <td>Jul 3, 2025</td>
+                            <td><span class="badge bg-secondary">Scheduled</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3">
+                <div class="progress mb-2" style="height: 20px;">
+                    <div class="progress-bar bg-success" style="width: 87%">87% Complete</div>
+                </div>
+                <small class="text-muted">Next milestone: Role Conversion completion by {{ phase_dates.next_milestone }}</small>
+            </div>
+            <div class="mt-3">
+                <button class="btn btn-primary me-2" onclick="exportSchedule()">Export Schedule</button>
+                <button class="btn btn-success" onclick="accelerateMigration()">Accelerate Timeline</button>
+            </div>
+        `);
+        
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }, 1000);
+}
+
+// Utility functions for the interactive elements
+function showNotification(title, message, type = 'info') {
+    const alertClass = type === 'success' ? 'alert-success' : type === 'warning' ? 'alert-warning' : 'alert-info';
+    const notification = document.createElement('div');
+    notification.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+    notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 400px;';
+    notification.innerHTML = `
+        <strong>${title}</strong><br>${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+        }
+    }, 5000);
+}
+
+function showDetailedModal(title, content) {
+    const modal = document.createElement('div');
+    modal.className = 'modal fade';
+    modal.innerHTML = `
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">${title}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    ${content}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+    
+    const bsModal = new bootstrap.Modal(modal);
+    bsModal.show();
+    
+    modal.addEventListener('hidden.bs.modal', () => {
+        document.body.removeChild(modal);
+    });
+}
+
+// Additional helper functions for modal actions
+function certifyAccount(accountName) {
+    showNotification('Account Certified', `${accountName} has been certified and approved for continued access.`, 'success');
+}
+
+function escalateToManager() {
+    showNotification('Escalated', 'Privileged account review has been escalated to the appropriate managers.', 'warning');
+}
+
+function scheduleReview() {
+    showNotification('Review Scheduled', 'Quarterly privileged account review has been scheduled for next week.', 'info');
+}
+
+function exportPerformanceReport() {
+    showNotification('Report Exported', 'Performance improvement report has been downloaded successfully.', 'success');
+}
+
+function scheduleOptimization() {
+    showNotification('Optimization Scheduled', 'Additional AI optimizations have been scheduled for this weekend.', 'info');
+}
+
+function exportSchedule() {
+    showNotification('Schedule Exported', 'Migration timeline has been exported to your downloads folder.', 'success');
+}
+
+function accelerateMigration() {
+    showNotification('Timeline Accelerated', 'Migration timeline has been optimized. Go-live moved up by 1 additional day.', 'success');
+}
+
+// Roadmap-specific functions
+function exportRoadmap() {
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Exporting...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>Exported';
+        btn.className = 'btn btn-success me-2';
+        
+        showNotification('Roadmap Exported', 'Migration roadmap has been exported as PDF and sent to your email.', 'success');
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.className = 'btn btn-outline-primary me-2';
+            btn.disabled = false;
+        }, 3000);
+    }, 2000);
+}
+
+function customizeRoadmap() {
+    showDetailedModal('Customize Migration Timeline', `
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Timeline Adjustments</h6>
+                <div class="mb-3">
+                    <label class="form-label">Resource Allocation</label>
+                    <select class="form-select">
+                        <option>Standard (Current)</option>
+                        <option>Accelerated (+25% resources)</option>
+                        <option>Conservative (-10% timeline)</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Go-Live Target</label>
+                    <input type="date" class="form-control" value="2024-02-02">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Risk Tolerance</label>
+                    <select class="form-select">
+                        <option>Low (Extra validation)</option>
+                        <option>Medium (Standard)</option>
+                        <option>High (Fast track)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h6>Phase Priorities</h6>
+                <div class="mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Parallel role conversion</label>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Phased user migration</label>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Extended testing period</label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Weekend-only changes</label>
+                    </div>
+                </div>
+                <div class="alert alert-info">
+                    <small><strong>Impact:</strong> These changes will adjust timeline by +3 days</small>
+                </div>
+            </div>
+        </div>
+        <div class="mt-3">
+            <button class="btn btn-primary me-2" onclick="applyRoadmapChanges()">Apply Changes</button>
+            <button class="btn btn-outline-secondary" onclick="previewTimeline()">Preview Timeline</button>
+        </div>
+    `);
+}
+
+function viewPhaseDetails(phaseNumber) {
+    const phases = {
+        3: {
+            title: 'Phase 3: Role Conversion & Optimization',
+            content: `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Current Progress (73%)</h6>
+                        <div class="progress mb-3" style="height: 20px;">
+                            <div class="progress-bar bg-warning" style="width: 73%">73% Complete</div>
+                        </div>
+                        <h6>Active Tasks</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Business Role Analysis</span>
+                                <span class="badge bg-success">Complete</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Access Profile Creation</span>
+                                <span class="badge bg-primary">87% Done</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Entitlement Aggregation</span>
+                                <span class="badge bg-warning">45% Done</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Role Mining & Optimization</span>
+                                <span class="badge bg-secondary">Queued</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Resource Allocation</h6>
+                        <div class="mb-3">
+                            <small>Identity Architects: 3 assigned</small><br>
+                            <small>Business Analysts: 2 assigned</small><br>
+                            <small>Technical SMEs: 4 assigned</small>
+                        </div>
+                        <h6>Blockers & Issues</h6>
+                        <div class="alert alert-warning">
+                            <strong>Blocker:</strong> Waiting for SAP role definitions from business team
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>Note:</strong> Oracle role conversion ahead of schedule
+                        </div>
+                        <h6>Next Actions</h6>
+                        <button class="btn btn-sm btn-primary me-2" onclick="escalateBlocker()">Escalate Blocker</button>
+                        <button class="btn btn-sm btn-success" onclick="addResources()">Add Resources</button>
+                    </div>
+                </div>
+            `
+        },
+        4: {
+            title: 'Phase 4: Workflow & Policy Migration - Preparation',
+            content: `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Preparation Status</h6>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Workflow Discovery</span>
+                                <span class="badge bg-success">Complete</span>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <span>Policy Mapping</span>
+                                <span class="badge bg-success">Complete</span>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <span>Test Environment Setup</span>
+                                <span class="badge bg-warning">In Progress</span>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <span>Stakeholder Training</span>
+                                <span class="badge bg-secondary">Scheduled</span>
+                            </div>
+                        </div>
+                        <h6>Readiness Checklist</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Workflow templates created</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Approval matrices defined</li>
+                            <li><i class="fas fa-clock text-warning me-2"></i>Integration testing pending</li>
+                            <li><i class="fas fa-clock text-warning me-2"></i>Business validation scheduled</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Scope Summary</h6>
+                        <div class="mb-3">
+                            <span class="badge bg-info me-1">47</span> Workflows to migrate<br>
+                            <span class="badge bg-primary me-1">23</span> Approval processes<br>
+                            <span class="badge bg-success me-1">156</span> Policy rules<br>
+                            <span class="badge bg-warning me-1">12</span> Custom integrations
+                        </div>
+                        <h6>Risk Assessment</h6>
+                        <div class="alert alert-warning">
+                            <strong>Medium Risk:</strong> Complex approval workflows in SAP
+                        </div>
+                        <div class="alert alert-success">
+                            <strong>Low Risk:</strong> Standard IT request workflows
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" onclick="startPhaseEarly(4)">Start Phase Early</button>
+                    </div>
+                </div>
+            `
+        },
+        5: {
+            title: 'Phase 5: Go-Live & Production Validation - Planning',
+            content: `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Go-Live Readiness</h6>
+                        <div class="progress mb-3" style="height: 20px;">
+                            <div class="progress-bar bg-info" style="width: 85%">85% Ready</div>
+                        </div>
+                        <h6>Critical Success Factors</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Production environment certified</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Disaster recovery tested</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Support team trained</li>
+                            <li><i class="fas fa-clock text-warning me-2"></i>Final user acceptance pending</li>
+                        </ul>
+                        <h6>Rollback Plan</h6>
+                        <div class="alert alert-info">
+                            <strong>RTO:</strong> 4 hours<br>
+                            <strong>RPO:</strong> 15 minutes<br>
+                            <strong>Confidence:</strong> High (tested 3x)
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Go-Live Schedule</h6>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr>
+                                    <td><strong>T-7 days:</strong></td>
+                                    <td>Final testing & validation</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>T-3 days:</strong></td>
+                                    <td>Change freeze begins</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>T-Day:</strong></td>
+                                    <td>Production cutover (6 AM)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>T+1 day:</strong></td>
+                                    <td>Stability monitoring</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>T+7 days:</strong></td>
+                                    <td>Success criteria validation</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h6>Support Coverage</h6>
+                        <div class="mb-3">
+                            <span class="badge bg-success">24/7</span> First 2 weeks<br>
+                            <span class="badge bg-info">Business hours</span> Ongoing
+                        </div>
+                    </div>
+                </div>
+            `
+        }
+    };
+    
+    const phase = phases[phaseNumber];
+    if (phase) {
+        showDetailedModal(phase.title, phase.content);
+    }
+}
+
+function acceleratePhase(phaseNumber) {
+    showNotification('Phase Accelerated', `Phase ${phaseNumber} timeline has been optimized with additional resources.`, 'success');
+}
+
+function startEarly(phaseNumber) {
+    showNotification('Phase Started Early', `Phase ${phaseNumber} has been started early due to ahead-of-schedule progress.`, 'info');
+}
+
+function scheduleGoLive() {
+    showDetailedModal('Schedule Go-Live', `
+        <div class="alert alert-info">
+            <h6><i class="fas fa-calendar-check me-2"></i>Current Go-Live Schedule</h6>
+            <p><strong>Planned Date:</strong> {{ phase_dates.go_live_date }}</p>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Schedule Options</h6>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="golive" checked>
+                    <label class="form-check-label">Keep current schedule ({{ phase_dates.go_live_date }})</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="golive">
+                    <label class="form-check-label">Accelerate to {{ phase_dates.accelerated_date }}</label>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="radio" name="golive">
+                    <label class="form-check-label">Conservative approach ({{ phase_dates.conservative_date }})</label>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Maintenance Window</label>
+                    <select class="form-select">
+                        <option>6:00 AM - 10:00 AM EST</option>
+                        <option>Saturday 2:00 AM - 6:00 AM EST</option>
+                        <option>Sunday 2:00 AM - 6:00 AM EST</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h6>Readiness Gates</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Security approval obtained</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Backup verification complete</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Support team confirmed</li>
+                    <li><i class="fas fa-clock text-warning me-2"></i>Final UAT sign-off pending</li>
+                </ul>
+                <div class="alert alert-warning">
+                    <small><strong>Note:</strong> All readiness gates must be green before go-live</small>
+                </div>
+            </div>
+        </div>
+        <div class="mt-3">
+            <button class="btn btn-success me-2" onclick="confirmGoLive()">Confirm Schedule</button>
+            <button class="btn btn-outline-primary" onclick="requestApproval()">Request Approval</button>
+        </div>
+    `);
+}
+
+function viewFullRiskRegister() {
+    showDetailedModal('Complete Risk Register', `
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Risk</th>
+                        <th>Impact</th>
+                        <th>Probability</th>
+                        <th>Mitigation</th>
+                        <th>Owner</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="table-danger">
+                        <td>R001</td>
+                        <td>Oracle DB connectivity</td>
+                        <td>High</td>
+                        <td>Medium</td>
+                        <td>Backup connection pool</td>
+                        <td>Tech Lead</td>
+                    </tr>
+                    <tr class="table-danger">
+                        <td>R002</td>
+                        <td>Custom connector compatibility</td>
+                        <td>High</td>
+                        <td>Low</td>
+                        <td>Rewrite with standard APIs</td>
+                        <td>Dev Team</td>
+                    </tr>
+                    <tr class="table-warning">
+                        <td>R003</td>
+                        <td>Role mapping complexity</td>
+                        <td>Medium</td>
+                        <td>Medium</td>
+                        <td>Phased role deployment</td>
+                        <td>BA Team</td>
+                    </tr>
+                    <tr class="table-warning">
+                        <td>R004</td>
+                        <td>Performance degradation</td>
+                        <td>Medium</td>
+                        <td>Low</td>
+                        <td>Load testing & tuning</td>
+                        <td>Performance Team</td>
+                    </tr>
+                    <tr class="table-warning">
+                        <td>R005</td>
+                        <td>User training delays</td>
+                        <td>Medium</td>
+                        <td>Medium</td>
+                        <td>Online training modules</td>
+                        <td>Training Team</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-3">
+            <button class="btn btn-outline-danger me-2" onclick="addNewRisk()">Add New Risk</button>
+            <button class="btn btn-outline-primary" onclick="exportRiskRegister()">Export Register</button>
+        </div>
+    `);
+}
+
+function viewDependencyMatrix() {
+    showDetailedModal('Dependency Matrix', `
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="text-success">Completed Dependencies</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Network infrastructure ready</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Security approvals obtained</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Backup systems configured</li>
+                    <li><i class="fas fa-check text-success me-2"></i>ISC tenant provisioned</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Identity data cleansed</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Test accounts created</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Monitoring tools deployed</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6 class="text-warning">Pending Dependencies</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-clock text-warning me-2"></i>UAT environment approval</li>
+                    <li><i class="fas fa-clock text-warning me-2"></i>Change management window</li>
+                </ul>
+                <h6 class="text-info mt-4">Future Dependencies</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-circle text-muted me-2"></i>Production cutover approval</li>
+                    <li><i class="fas fa-circle text-muted me-2"></i>DNS changes coordination</li>
+                    <li><i class="fas fa-circle text-muted me-2"></i>Certificate updates</li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-3">
+            <button class="btn btn-outline-warning me-2" onclick="escalateDependency()">Escalate Pending</button>
+            <button class="btn btn-outline-info" onclick="trackDependencies()">Track All</button>
+        </div>
+    `);
+}
+
+// Helper functions for roadmap actions
+function applyRoadmapChanges() {
+    showNotification('Roadmap Updated', 'Timeline customizations have been applied successfully.', 'success');
+}
+
+function previewTimeline() {
+    showNotification('Timeline Preview', 'Updated timeline preview has been generated and emailed to stakeholders.', 'info');
+}
+
+function escalateBlocker() {
+    showNotification('Blocker Escalated', 'SAP role definition issue has been escalated to the business sponsor.', 'warning');
+}
+
+function addResources() {
+    showNotification('Resources Added', '2 additional identity architects have been assigned to Phase 3.', 'success');
+}
+
+function startPhaseEarly(phaseNumber) {
+    showNotification('Phase Started', `Phase ${phaseNumber} has been initiated ahead of schedule.`, 'info');
+}
+
+function confirmGoLive() {
+    showNotification('Go-Live Confirmed', 'Go-live schedule has been confirmed and stakeholders notified.', 'success');
+}
+
+function requestApproval() {
+    showNotification('Approval Requested', 'Go-live approval request has been sent to the steering committee.', 'info');
+}
+
+function addNewRisk() {
+    showNotification('Risk Added', 'New risk has been added to the register and assigned to risk owner.', 'warning');
+}
+
+function exportRiskRegister() {
+    showNotification('Register Exported', 'Risk register has been exported and saved to the project folder.', 'success');
+}
+
+function escalateDependency() {
+    showNotification('Dependencies Escalated', 'Pending dependencies have been escalated to project sponsors.', 'warning');
+}
+
+function trackDependencies() {
+    showNotification('Tracking Enabled', 'Automated dependency tracking has been enabled with weekly reports.', 'info');
+}
+</script>
+
+{% endblock %}

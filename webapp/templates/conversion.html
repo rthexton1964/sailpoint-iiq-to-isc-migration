@@ -1,0 +1,540 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Migration - Rex-AI-Palooza SailPoint Migration Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .migration-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(161, 0, 255, 0.1);
+        box-shadow: 0 5px 20px rgba(161, 0, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .migration-section:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(161, 0, 255, 0.1);
+    }
+    
+    .migration-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-left: 4px solid;
+        margin-bottom: 1rem;
+    }
+    
+    .migration-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .migration-card.rules { border-left-color: #A100FF; }
+    .migration-card.workflows { border-left-color: #0066CC; }
+    .migration-card.identities { border-left-color: #FF6B35; }
+    .migration-card.policies { border-left-color: #00D4AA; }
+    
+    .phase-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+    }
+    
+    .phase {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        position: relative;
+    }
+    
+    .phase-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .phase.active .phase-circle {
+        background: linear-gradient(45deg, #A100FF, #0066CC);
+        color: white;
+        animation: pulse 2s infinite;
+    }
+    
+    .phase.completed .phase-circle {
+        background: linear-gradient(45deg, #00D4AA, #0066CC);
+        color: white;
+    }
+    
+    .phase.pending .phase-circle {
+        background: #f8f9fa;
+        border: 2px solid #dee2e6;
+        color: #6c757d;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(161, 0, 255, 0.4); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(161, 0, 255, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(161, 0, 255, 0); }
+    }
+    
+    .mapping-item {
+        background: white;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+    
+    .mapping-item:hover {
+        border-color: #A100FF;
+        box-shadow: 0 3px 10px rgba(161, 0, 255, 0.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content position-relative" style="z-index: 3;">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-magic me-3" style="color: #FF6B35;"></i>
+            <span style="background: linear-gradient(45deg, #ffffff, #E8F4FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                Smart Migration Engine
+            </span>
+        </h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 800px; color: #E8F4FD;">
+            Intelligent conversion and migration of SailPoint IdentityIQ configurations to Identity Security Cloud with AI-powered recommendations and automated best practices.
+        </p>
+    </div>
+</div>
+
+<!-- Migration Control Panel -->
+<div class="migration-section">
+    <div class="row">
+        <div class="col-md-8">
+            <h2 class="mb-4">
+                <i class="fas fa-exchange-alt me-2" style="color: #A100FF;"></i>
+                Migration Control Panel
+            </h2>
+            
+            <!-- Source Configuration -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header" style="background: linear-gradient(45deg, #A100FF, #0066CC); color: white;">
+                    <h5 class="mb-0"><i class="fas fa-database me-2"></i>Source Configuration (IIQ)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <strong>Discovery Complete</strong><br>
+                                <small>47 Applications • 15,420 Identities • 287 Roles</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fas fa-server" style="font-size: 2em; color: #0066CC;"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">IIQ Environment</h6>
+                                    <small class="text-muted">Version 8.4.0 • Connected</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Target Configuration -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header" style="background: linear-gradient(45deg, #0066CC, #00D4AA); color: white;">
+                    <h5 class="mb-0"><i class="fas fa-cloud me-2"></i>Target Configuration (ISC)</h5>
+                </div>
+                <div class="card-body">
+                    <form id="iscConfigForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">ISC Tenant URL</label>
+                                    <input type="url" class="form-control" placeholder="https://tenant.api.identitynow.com" value="https://demo.api.identitynow.com">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Client ID</label>
+                                    <input type="text" class="form-control" placeholder="Client ID" value="demo_client_id">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Client Secret</label>
+                                    <input type="password" class="form-control" placeholder="••••••••" value="demo_secret">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Organization</label>
+                                    <input type="text" class="form-control" placeholder="Organization Name" value="Demo Organization">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline-success" onclick="testISCConnection()">
+                            <i class="fas fa-check-circle me-2"></i>Test ISC Connection
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Migration Options -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header" style="background: linear-gradient(45deg, #FF6B35, #A100FF); color: white;">
+                    <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Migration Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3">Components to Migrate</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="migrateIdentities" checked>
+                                <label class="form-check-label" for="migrateIdentities">Identities & Profiles</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="migrateRoles" checked>
+                                <label class="form-check-label" for="migrateRoles">Roles & Access Profiles</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="migrateWorkflows" checked>
+                                <label class="form-check-label" for="migrateWorkflows">Workflows & Policies</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="migrateApps" checked>
+                                <label class="form-check-label" for="migrateApps">Applications & Sources</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3">Migration Mode</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="migrationMode" id="phased" checked>
+                                <label class="form-check-label" for="phased">Phased Migration (Recommended)</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="migrationMode" id="parallel">
+                                <label class="form-check-label" for="parallel">Parallel Operation</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="migrationMode" id="cutover">
+                                <label class="form-check-label" for="cutover">Direct Cutover</label>
+                            </div>
+                            
+                            <h6 class="fw-bold mb-3 mt-4">AI Optimization</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="aiOptimization" checked>
+                                <label class="form-check-label" for="aiOptimization">Enable AI Recommendations</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="autoFix" checked>
+                                <label class="form-check-label" for="autoFix">Auto-fix Common Issues</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Start Migration Button -->
+            <div class="text-center">
+                <button class="btn btn-lg px-5 py-3" style="background: linear-gradient(45deg, #A100FF, #FF6B35); border: none; color: white; font-weight: 600; border-radius: 12px; box-shadow: 0 5px 20px rgba(161, 0, 255, 0.3);" onclick="startMigration()">
+                    <i class="fas fa-rocket me-2"></i>Start Smart Migration
+                </button>
+            </div>
+        </div>
+        
+        <!-- Status Panel -->
+        <div class="col-md-4">
+            <div class="sticky-top" style="top: 2rem;">
+                <h5 class="mb-3">
+                    <i class="fas fa-chart-line me-2" style="color: #0066CC;"></i>
+                    Migration Status
+                </h5>
+                
+                <div class="migration-card rules mb-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Business Rules</h6>
+                            <small class="text-muted">23 rules to convert</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-warning">Ready</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="migration-card workflows mb-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Workflows</h6>
+                            <small class="text-muted">18 workflows to migrate</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-warning">Ready</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="migration-card identities mb-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Identities</h6>
+                            <small class="text-muted">15,420 identities</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-warning">Ready</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="migration-card policies mb-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Applications</h6>
+                            <small class="text-muted">47 applications</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-warning">Ready</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-primary mt-4">
+                    <i class="fas fa-lightbulb me-2"></i>
+                    <strong>AI Insight:</strong> Estimated migration time: 2-4 hours with 94% automation rate.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Progress (Hidden by default) -->
+<div id="migrationProgress" class="migration-section" style="display: none;">
+    <h2 class="mb-4">
+        <i class="fas fa-spinner fa-spin me-2" style="color: #A100FF;"></i>
+        Migration in Progress
+    </h2>
+    
+    <div class="progress-container bg-white rounded p-4 shadow">
+        <div class="phase-indicator">
+            <div class="phase active" id="phase1">
+                <div class="phase-circle">
+                    <i class="fas fa-database"></i>
+                </div>
+                <span class="phase-label">Prepare</span>
+            </div>
+            <div class="phase pending" id="phase2">
+                <div class="phase-circle">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <span class="phase-label">Convert</span>
+            </div>
+            <div class="phase pending" id="phase3">
+                <div class="phase-circle">
+                    <i class="fas fa-upload"></i>
+                </div>
+                <span class="phase-label">Deploy</span>
+            </div>
+            <div class="phase pending" id="phase4">
+                <div class="phase-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+                <span class="phase-label">Validate</span>
+            </div>
+        </div>
+        
+        <div class="progress mb-3" style="height: 15px;">
+            <div class="progress-bar" id="migrationProgressBar" style="background: linear-gradient(45deg, #A100FF, #0066CC);" role="progressbar" style="width: 0%"></div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8">
+                <div id="migrationLog" class="bg-dark text-light p-3 rounded" style="height: 400px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 0.9em;">
+                    <div class="text-success">[INFO] Initializing Rex-AI-Palooza Migration Engine...</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <h6>Migration Statistics</h6>
+                <div class="mapping-item">
+                    <div class="d-flex justify-content-between">
+                        <span>Identities Migrated:</span>
+                        <span id="identitiesMigrated">0</span>
+                    </div>
+                </div>
+                <div class="mapping-item">
+                    <div class="d-flex justify-content-between">
+                        <span>Rules Converted:</span>
+                        <span id="rulesConverted">0</span>
+                    </div>
+                </div>
+                <div class="mapping-item">
+                    <div class="d-flex justify-content-between">
+                        <span>Workflows Migrated:</span>
+                        <span id="workflowsMigrated">0</span>
+                    </div>
+                </div>
+                <div class="mapping-item">
+                    <div class="d-flex justify-content-between">
+                        <span>Applications Setup:</span>
+                        <span id="applicationsSetup">0</span>
+                    </div>
+                </div>
+                <div class="mapping-item">
+                    <div class="d-flex justify-content-between">
+                        <span>Success Rate:</span>
+                        <span id="successRate">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function testISCConnection() {
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Testing...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check me-2"></i>ISC Connection Successful';
+        btn.className = 'btn btn-success';
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.className = 'btn btn-outline-success';
+            btn.disabled = false;
+        }, 2000);
+    }, 2000);
+}
+
+function startMigration() {
+    document.getElementById('migrationProgress').style.display = 'block';
+    
+    // Simulate migration process
+    const phases = ['phase1', 'phase2', 'phase3', 'phase4'];
+    const log = document.getElementById('migrationLog');
+    const progressBar = document.getElementById('migrationProgressBar');
+    
+    let currentPhase = 0;
+    let progress = 0;
+    
+    const migrationMessages = [
+        '[INFO] Connecting to ISC tenant at https://demo.api.identitynow.com...',
+        '[SUCCESS] ISC connection established successfully',
+        '[INFO] Starting data preparation phase...',
+        '[INFO] Analyzing IIQ business rules for conversion...',
+        '[INFO] Converting rule: Account Creation Rule → Transform',
+        '[INFO] Converting rule: Identity Attribute Sync → Attribute Sync',
+        '[INFO] Converting rule: Manager Correlation → Correlation',
+        '[AI] Applied AI optimization to 15 rules',
+        '[INFO] Preparing identity profiles for migration...',
+        '[INFO] Setting up application sources in ISC...',
+        '[INFO] Configuring access profiles and roles...',
+        '[INFO] Starting conversion phase...',
+        '[INFO] Converting workflows to ISC policies...',
+        '[AI] Optimized workflow: Access Request Approval',
+        '[AI] Modernized workflow: Certification Campaign',
+        '[INFO] Migrating identity data (batch 1/10)...',
+        '[INFO] Migrating identity data (batch 5/10)...',
+        '[INFO] Migrating identity data (batch 10/10)...',
+        '[SUCCESS] Identity migration completed',
+        '[INFO] Starting deployment phase...',
+        '[INFO] Deploying configurations to ISC...',
+        '[INFO] Setting up access profiles...',
+        '[INFO] Configuring governance policies...',
+        '[INFO] Starting validation phase...',
+        '[INFO] Running post-migration validation tests...',
+        '[SUCCESS] All validation tests passed',
+        '[INFO] Migration completed successfully!'
+    ];
+    
+    let messageIndex = 0;
+    let identities = 0, rules = 0, workflows = 0, applications = 0;
+    
+    const interval = setInterval(() => {
+        if (messageIndex < migrationMessages.length) {
+            const message = migrationMessages[messageIndex];
+            const timestamp = new Date().toLocaleTimeString();
+            log.innerHTML += `<div class="text-info">[${timestamp}] ${message}</div>`;
+            log.scrollTop = log.scrollHeight;
+            messageIndex++;
+            
+            // Update progress
+            progress = ((messageIndex / migrationMessages.length) * 100);
+            progressBar.style.width = progress + '%';
+            
+            // Update statistics
+            if (message.includes('Identity')) {
+                identities = Math.min(15420, identities + Math.floor(Math.random() * 2000));
+                document.getElementById('identitiesMigrated').textContent = identities.toLocaleString();
+            }
+            if (message.includes('rule')) {
+                rules = Math.min(23, rules + 1);
+                document.getElementById('rulesConverted').textContent = rules;
+            }
+            if (message.includes('workflow')) {
+                workflows = Math.min(18, workflows + 1);
+                document.getElementById('workflowsMigrated').textContent = workflows;
+            }
+            if (message.includes('application')) {
+                applications = Math.min(47, applications + Math.floor(Math.random() * 5));
+                document.getElementById('applicationsSetup').textContent = applications;
+            }
+            document.getElementById('successRate').textContent = Math.min(100, Math.floor(progress * 0.94)) + '%';
+            
+            // Update phases
+            if (progress > 25 && currentPhase === 0) {
+                updatePhase('phase1', 'completed');
+                updatePhase('phase2', 'active');
+                currentPhase = 1;
+            } else if (progress > 50 && currentPhase === 1) {
+                updatePhase('phase2', 'completed');
+                updatePhase('phase3', 'active');
+                currentPhase = 2;
+            } else if (progress > 75 && currentPhase === 2) {
+                updatePhase('phase3', 'completed');
+                updatePhase('phase4', 'active');
+                currentPhase = 3;
+            } else if (progress === 100 && currentPhase === 3) {
+                updatePhase('phase4', 'completed');
+                
+                setTimeout(() => {
+                    window.location.href = '/migration/results';
+                }, 2000);
+            }
+        }
+    }, 1000);
+}
+
+function updatePhase(phaseId, status) {
+    const phase = document.getElementById(phaseId);
+    phase.className = `phase ${status}`;
+}
+</script>
+
+{% endblock %}

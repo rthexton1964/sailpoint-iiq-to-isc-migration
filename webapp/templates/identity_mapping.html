@@ -1,0 +1,425 @@
+{% extends "base.html" %}
+
+{% block title %}Identity Mapping - Rex-AI-Palooza SailPoint Migration Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .mapping-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(161, 0, 255, 0.1);
+        box-shadow: 0 5px 20px rgba(161, 0, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .mapping-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-left: 4px solid;
+        margin-bottom: 1rem;
+    }
+    
+    .mapping-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .mapping-card.iiq { border-left-color: #A100FF; }
+    .mapping-card.isc { border-left-color: #0066CC; }
+    .mapping-card.mapping { border-left-color: #FF6B35; }
+    .mapping-card.success { border-left-color: #00D4AA; }
+    
+    .mapping-item {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+    
+    .mapping-item:hover {
+        border-color: #A100FF;
+        background: white;
+        box-shadow: 0 3px 10px rgba(161, 0, 255, 0.1);
+    }
+    
+    .confidence-bar {
+        height: 4px;
+        border-radius: 2px;
+        margin-top: 0.5rem;
+    }
+    
+    .confidence-high { background: linear-gradient(45deg, #00D4AA, #0066CC); }
+    .confidence-medium { background: linear-gradient(45deg, #FF6B35, #A100FF); }
+    .confidence-low { background: linear-gradient(45deg, #dc3545, #ffc107); }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content position-relative" style="z-index: 3;">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-users me-3" style="color: #FF6B35;"></i>
+            <span style="background: linear-gradient(45deg, #ffffff, #E8F4FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                Identity Mapping Engine
+            </span>
+        </h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 800px; color: #E8F4FD;">
+            AI-powered mapping of identities, roles, and entitlements from SailPoint IdentityIQ to Identity Security Cloud with intelligent attribute transformation.
+        </p>
+    </div>
+</div>
+
+<!-- Mapping Dashboard -->
+<div class="mapping-section">
+    <div class="row">
+        <div class="col-md-8">
+            <h2 class="mb-4">
+                <i class="fas fa-project-diagram me-2" style="color: #A100FF;"></i>
+                Identity Mapping Dashboard
+            </h2>
+            
+            <!-- Mapping Overview Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="mapping-card iiq text-center">
+                        <h3 class="mb-2" style="color: #A100FF;">15,420</h3>
+                        <h6>IIQ Identities</h6>
+                        <small class="text-muted">Source System</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mapping-card mapping text-center">
+                        <h3 class="mb-2" style="color: #FF6B35;">14,987</h3>
+                        <h6>Mapped (97%)</h6>
+                        <small class="text-muted">AI Matched</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mapping-card isc text-center">
+                        <h3 class="mb-2" style="color: #0066CC;">287</h3>
+                        <h6>Access Profiles</h6>
+                        <small class="text-muted">ISC Target</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mapping-card success text-center">
+                        <h3 class="mb-2" style="color: #00D4AA;">433</h3>
+                        <h6>Manual Review</h6>
+                        <small class="text-muted">Requires Attention</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mapping Configuration -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header" style="background: linear-gradient(45deg, #A100FF, #0066CC); color: white;">
+                    <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Mapping Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3">Identity Attributes</h6>
+                            <div class="mapping-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>firstname</strong> → <strong>given-name</strong>
+                                        <div class="confidence-bar confidence-high" style="width: 95%;"></div>
+                                    </div>
+                                    <span class="badge bg-success">95%</span>
+                                </div>
+                            </div>
+                            <div class="mapping-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>lastname</strong> → <strong>family-name</strong>
+                                        <div class="confidence-bar confidence-high" style="width: 98%;"></div>
+                                    </div>
+                                    <span class="badge bg-success">98%</span>
+                                </div>
+                            </div>
+                            <div class="mapping-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>email</strong> → <strong>email</strong>
+                                        <div class="confidence-bar confidence-high" style="width: 100%;"></div>
+                                    </div>
+                                    <span class="badge bg-success">100%</span>
+                                </div>
+                            </div>
+                            <div class="mapping-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>manager</strong> → <strong>manager</strong>
+                                        <div class="confidence-bar confidence-medium" style="width: 78%;"></div>
+                                    </div>
+                                    <span class="badge bg-warning">78%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3">Role Mappings</h6>
+                            <div class="mapping-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>IT Admin Role</strong> → <strong>IT Administrator</strong>
+                                        <div class="confidence-bar confidence-high" style="width: 92%;"></div>
+                                    </div>
+                                    <span class="badge bg-success">92%</span>
+                                </div>
+                            </div>
+                            <div class="mapping-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Business User</strong> → <strong>Standard User</strong>
+                                        <div class="confidence-bar confidence-high" style="width: 89%;"></div>
+                                    </div>
+                                    <span class="badge bg-success">89%</span>
+                                </div>
+                            </div>
+                            <div class="mapping-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Contractor Role</strong> → <strong>External User</strong>
+                                        <div class="confidence-bar confidence-medium" style="width: 65%;"></div>
+                                    </div>
+                                    <span class="badge bg-warning">65%</span>
+                                </div>
+                            </div>
+                            <div class="mapping-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Privileged Access</strong> → <strong>Requires Review</strong>
+                                        <div class="confidence-bar confidence-low" style="width: 42%;"></div>
+                                    </div>
+                                    <span class="badge bg-danger">42%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h6 class="fw-bold mb-3">AI Mapping Options</h6>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="autoMap" checked>
+                                <label class="form-check-label" for="autoMap">Auto-map high confidence matches</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="fuzzyMatch" checked>
+                                <label class="form-check-label" for="fuzzyMatch">Enable fuzzy matching</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="semanticAnalysis" checked>
+                                <label class="form-check-label" for="semanticAnalysis">Semantic analysis</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="text-center">
+                <button class="btn btn-lg px-4 py-3 me-3" style="background: linear-gradient(45deg, #A100FF, #0066CC); border: none; color: white; font-weight: 600; border-radius: 12px; box-shadow: 0 5px 20px rgba(161, 0, 255, 0.3);" onclick="runAIMapping()">
+                    <i class="fas fa-brain me-2"></i>Run AI Mapping
+                </button>
+                <button class="btn btn-lg px-4 py-3" style="background: linear-gradient(45deg, #FF6B35, #00D4AA); border: none; color: white; font-weight: 600; border-radius: 12px; box-shadow: 0 5px 20px rgba(255, 107, 53, 0.3);" onclick="exportMappings()">
+                    <i class="fas fa-download me-2"></i>Export Mappings
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mapping Results Panel -->
+        <div class="col-md-4">
+            <div class="sticky-top" style="top: 2rem;">
+                <h5 class="mb-3">
+                    <i class="fas fa-chart-pie me-2" style="color: #0066CC;"></i>
+                    Mapping Results
+                </h5>
+                
+                <!-- Progress Circle -->
+                <div class="text-center mb-4">
+                    <div style="position: relative; display: inline-block;">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#e9ecef" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#gradient)" stroke-width="8" 
+                                    stroke-dasharray="314" stroke-dashoffset="31.4" 
+                                    transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.5s ease"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#A100FF;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#0066CC;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                            <h3 style="margin: 0; color: #A100FF;">97%</h3>
+                            <small style="color: #6c757d;">Mapped</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Detailed Stats -->
+                <div class="mapping-card iiq mb-3">
+                    <h6 class="mb-2">High Confidence Mappings</h6>
+                    <div class="d-flex justify-content-between">
+                        <span>Identity Attributes:</span>
+                        <strong>247/251 (98%)</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Access Roles:</span>
+                        <strong>178/195 (91%)</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Entitlements:</span>
+                        <strong>1,423/1,467 (97%)</strong>
+                    </div>
+                </div>
+                
+                <div class="mapping-card mapping mb-3">
+                    <h6 class="mb-2">Medium Confidence</h6>
+                    <div class="d-flex justify-content-between">
+                        <span>Requires Review:</span>
+                        <strong>87 items</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Suggested Mappings:</span>
+                        <strong>62 available</strong>
+                    </div>
+                </div>
+                
+                <div class="mapping-card success mb-3">
+                    <h6 class="mb-2">Manual Attention Required</h6>
+                    <div class="d-flex justify-content-between">
+                        <span>Custom Attributes:</span>
+                        <strong>23 items</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Complex Rules:</span>
+                        <strong>12 items</strong>
+                    </div>
+                </div>
+                
+                <div class="alert alert-primary">
+                    <i class="fas fa-lightbulb me-2"></i>
+                    <strong>AI Insight:</strong> 97% mapping confidence achieved. Review 35 flagged items for optimal results.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Mapping Progress (Hidden by default) -->
+<div id="mappingProgress" class="mapping-section" style="display: none;">
+    <h2 class="mb-4">
+        <i class="fas fa-spinner fa-spin me-2" style="color: #A100FF;"></i>
+        AI Mapping in Progress
+    </h2>
+    
+    <div class="bg-white rounded p-4 shadow">
+        <div class="progress mb-3" style="height: 15px;">
+            <div class="progress-bar" id="mappingProgressBar" style="background: linear-gradient(45deg, #A100FF, #0066CC);" role="progressbar" style="width: 0%"></div>
+        </div>
+        
+        <div id="mappingLog" class="bg-dark text-light p-3 rounded" style="height: 300px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 0.9em;">
+            <div class="text-success">[INFO] Initializing Rex-AI-Palooza Mapping Engine...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runAIMapping() {
+    document.getElementById('mappingProgress').style.display = 'block';
+    
+    const log = document.getElementById('mappingLog');
+    const progressBar = document.getElementById('mappingProgressBar');
+    
+    const mappingMessages = [
+        '[INFO] Starting AI-powered identity mapping analysis...',
+        '[INFO] Loading IIQ identity schema...',
+        '[INFO] Analyzing 15,420 identity records...',
+        '[AI] Applying semantic analysis to attribute names...',
+        '[AI] Detecting naming patterns and conventions...',
+        '[INFO] Mapping firstname → given-name (confidence: 95%)',
+        '[INFO] Mapping lastname → family-name (confidence: 98%)',
+        '[INFO] Mapping email → email (confidence: 100%)',
+        '[AI] Analyzing role structures...',
+        '[INFO] Processing 287 access roles...',
+        '[AI] Applying fuzzy matching algorithms...',
+        '[INFO] Found 178 high-confidence role mappings',
+        '[INFO] Identified 62 suggested mappings for review',
+        '[AI] Running entitlement correlation analysis...',
+        '[INFO] Processing 1,467 entitlements...',
+        '[AI] Detecting access patterns and relationships...',
+        '[SUCCESS] Mapping analysis completed',
+        '[INFO] Overall mapping confidence: 97%',
+        '[INFO] Generated mapping report with recommendations'
+    ];
+    
+    let messageIndex = 0;
+    let progress = 0;
+    
+    const interval = setInterval(() => {
+        if (messageIndex < mappingMessages.length) {
+            const message = mappingMessages[messageIndex];
+            const timestamp = new Date().toLocaleTimeString();
+            log.innerHTML += `<div class="text-info">[${timestamp}] ${message}</div>`;
+            log.scrollTop = log.scrollHeight;
+            messageIndex++;
+            
+            progress = ((messageIndex / mappingMessages.length) * 100);
+            progressBar.style.width = progress + '%';
+            
+            if (progress === 100) {
+                setTimeout(() => {
+                    document.getElementById('mappingProgress').style.display = 'none';
+                    // Refresh the page to show updated results
+                    location.reload();
+                }, 2000);
+            }
+        }
+    }, 600);
+}
+
+function exportMappings() {
+    // Simulate export
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Exporting...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check me-2"></i>Export Complete';
+        btn.className = 'btn btn-success btn-lg px-4 py-3';
+        
+        // Create a download link for demo
+        const downloadLink = document.createElement('a');
+        downloadLink.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('Rex-AI-Palooza Identity Mapping Report\n\nGenerated: ' + new Date().toLocaleString() + '\n\nMapping Summary:\n- Total Identities: 15,420\n- Successfully Mapped: 14,987 (97%)\n- High Confidence: 92%\n- Manual Review Required: 433 items');
+        downloadLink.download = 'identity_mapping_report.txt';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.className = 'btn btn-lg px-4 py-3';
+            btn.style.background = 'linear-gradient(45deg, #FF6B35, #00D4AA)';
+            btn.style.border = 'none';
+            btn.style.color = 'white';
+            btn.disabled = false;
+        }, 2000);
+    }, 2000);
+}
+</script>
+
+{% endblock %}

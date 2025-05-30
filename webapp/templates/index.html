@@ -1,0 +1,357 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Rex-AI-Palooza SailPoint IIQ to ISC Migration Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content position-relative" style="z-index: 3;">
+        <div class="mb-4">
+            <div class="d-flex justify-content-center align-items-center mb-3">
+                <div class="me-3" style="background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 15px; backdrop-filter: blur(10px);">
+                    <i class="fas fa-robot" style="font-size: 2.5em; color: #ffffff;"></i>
+                </div>
+                <div class="text-start">
+                    <h1 class="display-3 fw-bold mb-0" style="background: linear-gradient(45deg, #ffffff, #E8F4FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        Rex-AI-Palooza
+                    </h1>
+                    <h2 class="h3 mb-0" style="color: #E8F4FD; font-weight: 300;">SailPoint Migration Platform</h2>
+                </div>
+            </div>
+        </div>
+        
+        <p class="lead mb-4 mx-auto" style="max-width: 800px; font-size: 1.3em; color: #E8F4FD;">
+            <i class="fas fa-magic me-2" style="color: #FF6B35;"></i>
+            AI-powered identity governance migration platform with comprehensive discovery, automated conversion, and intelligent mapping tools.
+            Seamlessly transition from <strong>IdentityIQ</strong> to <strong>Identity Security Cloud</strong> with advanced analytics.
+        </p>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="{{ url_for('discovery_page') }}" class="btn btn-lg px-4 py-3" style="background: linear-gradient(45deg, #00D4AA, #0066CC); border: none; color: white; font-weight: 600; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 212, 170, 0.3); transition: all 0.3s ease;">
+                        <i class="fas fa-search me-2"></i>Start AI Discovery
+                    </a>
+                    <a href="{{ url_for('conversion_page') }}" class="btn btn-lg px-4 py-3" style="background: linear-gradient(45deg, #A100FF, #FF6B35); border: none; color: white; font-weight: 600; border-radius: 12px; box-shadow: 0 5px 20px rgba(161, 0, 255, 0.3); transition: all 0.3s ease;">
+                        <i class="fas fa-exchange-alt me-2"></i>Begin Migration
+                    </a>
+                    <a href="{{ url_for('identity_mapping_page') }}" class="btn btn-lg px-4 py-3" style="background: linear-gradient(45deg, #FF6B35, #0066CC); border: none; color: white; font-weight: 600; border-radius: 12px; box-shadow: 0 5px 20px rgba(255, 107, 53, 0.3); transition: all 0.3s ease;">
+                        <i class="fas fa-users me-2"></i>Identity Mapping
+                    </a>
+                    <a href="{{ url_for('compliance_reports_page') }}" class="btn btn-lg px-4 py-3" style="background: linear-gradient(45deg, #0066CC, #00D4AA); border: none; color: white; font-weight: 600; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 102, 204, 0.3); transition: all 0.3s ease;">
+                        <i class="fas fa-chart-line me-2"></i>Analytics
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Key Metrics with Accenture Styling -->
+<div class="row mb-5">
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="metric-card" style="background: linear-gradient(135deg, #A100FF, #0066CC); border: none; border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 30px rgba(161, 0, 255, 0.2); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div style="font-size: 2.5em; font-weight: 700; margin-bottom: 0.5rem;">{{ isc_capabilities.identity_governance }}%</div>
+                    <div style="font-size: 1.1em; opacity: 0.9;">Identity Governance</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 12px;">
+                    <i class="fas fa-shield-alt" style="font-size: 1.8em;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="metric-card" style="background: linear-gradient(135deg, #0066CC, #00D4AA); border: none; border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div style="font-size: 2.5em; font-weight: 700; margin-bottom: 0.5rem;">{{ isc_capabilities.privileged_access }}%</div>
+                    <div style="font-size: 1.1em; opacity: 0.9;">Privileged Access</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 12px;">
+                    <i class="fas fa-key" style="font-size: 1.8em;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="metric-card" style="background: linear-gradient(135deg, #FF6B35, #A100FF); border: none; border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div style="font-size: 2.5em; font-weight: 700; margin-bottom: 0.5rem;">{{ isc_capabilities.cloud_infrastructure }}%</div>
+                    <div style="font-size: 1.1em; opacity: 0.9;">Cloud Infrastructure</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 12px;">
+                    <i class="fas fa-cloud" style="font-size: 1.8em;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="metric-card" style="background: linear-gradient(135deg, #00D4AA, #FF6B35); border: none; border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 30px rgba(0, 212, 170, 0.2); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div style="font-size: 2.5em; font-weight: 700; margin-bottom: 0.5rem;">{{ isc_capabilities.compliance_reporting }}%</div>
+                    <div style="font-size: 1.1em; opacity: 0.9;">Compliance Reporting</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 12px;">
+                    <i class="fas fa-chart-bar" style="font-size: 1.8em;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Migration Insights -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="feature-card">
+            <div class="card-header bg-gradient text-white" style="background: linear-gradient(135deg, #0066CC 0%, #4A90E2 100%);">
+                <h3 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>AI Migration Insights
+                </h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">Intelligent recommendations powered by machine learning analysis of your IdentityIQ environment</p>
+                <div class="row">
+                    {% for insight in migration_insights %}
+                    <div class="col-md-6 mb-3">
+                        <div class="insight-card h-100">
+                            <div class="insight-header">
+                                <span class="insight-type insight-{{ insight.type }}">
+                                    {% if insight.type == 'recommendation' %}
+                                        <i class="fas fa-thumbs-up"></i>
+                                    {% elif insight.type == 'warning' %}
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    {% elif insight.type == 'optimization' %}
+                                        <i class="fas fa-rocket"></i>
+                                    {% elif insight.type == 'security' %}
+                                        <i class="fas fa-shield-alt"></i>
+                                    {% endif %}
+                                    {{ insight.type.title() }}
+                                </span>
+                                <span class="insight-priority priority-{{ insight.priority }}">
+                                    {{ insight.priority.title() }} Priority
+                                </span>
+                            </div>
+                            <h5 class="insight-title">{{ insight.title }}</h5>
+                            <p class="insight-description">{{ insight.description }}</p>
+                            <div class="insight-footer">
+                                <span class="effort-badge effort-{{ insight.effort }}">
+                                    {{ insight.effort.title() }} Effort
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Cards -->
+<div class="row mb-5">
+    <div class="col-md-3 mb-4">
+        <div class="action-card h-100">
+            <div class="card-icon">
+                <i class="fas fa-search text-primary"></i>
+            </div>
+            <h5 class="card-title">Environment Discovery</h5>
+            <p class="card-text">Comprehensive analysis of your IdentityIQ environment including applications, identities, and configurations.</p>
+            <button class="btn btn-primary" onclick="startDiscovery()">
+                <i class="fas fa-play me-2"></i>Start Discovery
+            </button>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="action-card h-100">
+            <div class="card-icon">
+                <i class="fas fa-exchange-alt text-success"></i>
+            </div>
+            <h5 class="card-title">Smart Conversion</h5>
+            <p class="card-text">Automated conversion of IIQ rules, workflows, and configurations to ISC-compatible formats.</p>
+            <button class="btn btn-success" onclick="startConversion()">
+                <i class="fas fa-cogs me-2"></i>Begin Migration
+            </button>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="action-card h-100">
+            <div class="card-icon">
+                <i class="fas fa-users text-warning"></i>
+            </div>
+            <h5 class="card-title">Identity Mapping</h5>
+            <p class="card-text">Advanced identity correlation and access mapping with ISC's modern identity management capabilities.</p>
+            <button class="btn btn-warning" onclick="startIdentityMapping()">
+                <i class="fas fa-sitemap me-2"></i>Map Identities
+            </button>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="action-card h-100">
+            <div class="card-icon">
+                <i class="fas fa-chart-line text-info"></i>
+            </div>
+            <h5 class="card-title">Compliance Analytics</h5>
+            <p class="card-text">Governance and compliance reporting with risk analysis and remediation recommendations.</p>
+            <button class="btn btn-info" onclick="viewCompliance()">
+                <i class="fas fa-analytics me-2"></i>View Reports
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Recent Migration Activity</h5>
+            </div>
+            <div class="card-body">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">Discovery Completed</h6>
+                            <p class="text-muted mb-1">Analyzed 15,420 identities and 47 applications</p>
+                            <small class="text-muted">2 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-primary"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">Rule Conversion Started</h6>
+                            <p class="text-muted mb-1">Converting 23 custom identity correlation rules</p>
+                            <small class="text-muted">4 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-warning"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">Migration Planning Initiated</h6>
+                            <p class="text-muted mb-1">Created migration roadmap for ISC transition</p>
+                            <small class="text-muted">1 day ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Readiness Dashboard -->
+<div class="row mt-4">
+    <div class="col-12">
+        <h5 class="mb-3"><i class="fas fa-chart-pie me-2"></i>Migration Readiness Assessment</h5>
+        <div class="readiness-dashboard">
+            <div class="row">
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="readiness-metric">
+                        <div class="readiness-circle" data-percentage="85">
+                            <span>85%</span>
+                        </div>
+                        <h6>Identity Correlation</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="readiness-metric">
+                        <div class="readiness-circle" data-percentage="72">
+                            <span>72%</span>
+                        </div>
+                        <h6>Access Workflows</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="readiness-metric">
+                        <div class="readiness-circle" data-percentage="80">
+                            <span>80%</span>
+                        </div>
+                        <h6>Certification Processes</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="readiness-metric">
+                        <div class="readiness-circle" data-percentage="65">
+                            <span>65%</span>
+                        </div>
+                        <h6>Custom Rules</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="readiness-metric">
+                        <div class="readiness-circle" data-percentage="82">
+                            <span>82%</span>
+                        </div>
+                        <h6>Connector Compatibility</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="readiness-metric">
+                        <div class="readiness-circle" data-percentage="78">
+                            <span>78%</span>
+                        </div>
+                        <h6>Overall Readiness</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Action card interactions
+function startDiscovery() {
+    window.location.href = "{{ url_for('discovery_page') }}";
+}
+
+function startConversion() {
+    window.location.href = "{{ url_for('conversion_page') }}";
+}
+
+function startIdentityMapping() {
+    window.location.href = "{{ url_for('identity_mapping_page') }}";
+}
+
+function viewCompliance() {
+    window.location.href = "{{ url_for('compliance_reports_page') }}";
+}
+
+// Initialize dashboard
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize readiness circles
+    initReadinessCircles();
+    console.log('SailPoint IIQ to ISC Migration Dashboard loaded');
+});
+
+function initReadinessCircles() {
+    const circles = document.querySelectorAll('.readiness-circle');
+    circles.forEach(circle => {
+        const percentage = circle.getAttribute('data-percentage');
+        const strokeDasharray = 2 * Math.PI * 35; // radius = 35
+        const strokeDashoffset = strokeDasharray - (strokeDasharray * percentage / 100);
+        
+        // Create SVG if not exists
+        if (!circle.querySelector('svg')) {
+            circle.innerHTML = `
+                <svg width="80" height="80" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="35" fill="none" stroke="#e9ecef" stroke-width="6"/>
+                    <circle cx="40" cy="40" r="35" fill="none" stroke="#0066CC" stroke-width="6" 
+                            stroke-dasharray="${strokeDasharray}" stroke-dashoffset="${strokeDashoffset}"
+                            transform="rotate(-90 40 40)" style="transition: stroke-dashoffset 1s ease-in-out;"/>
+                </svg>
+                <span>${percentage}%</span>
+            `;
+        }
+    });
+}
+</script>
+{% endblock %}

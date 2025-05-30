@@ -1,0 +1,428 @@
+{% extends "base.html" %}
+
+{% block title %}AI Discovery - Rex-AI-Palooza SailPoint Migration Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .discovery-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(161, 0, 255, 0.1);
+        box-shadow: 0 5px 20px rgba(161, 0, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .discovery-section:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(161, 0, 255, 0.1);
+    }
+    
+    .progress-container {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .step-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+    }
+    
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        position: relative;
+    }
+    
+    .step-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .step.active .step-circle {
+        background: linear-gradient(45deg, #A100FF, #0066CC);
+        color: white;
+        animation: pulse 2s infinite;
+    }
+    
+    .step.completed .step-circle {
+        background: linear-gradient(45deg, #00D4AA, #0066CC);
+        color: white;
+    }
+    
+    .step.pending .step-circle {
+        background: #f8f9fa;
+        border: 2px solid #dee2e6;
+        color: #6c757d;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(161, 0, 255, 0.4); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(161, 0, 255, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(161, 0, 255, 0); }
+    }
+    
+    .discovery-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-left: 4px solid;
+    }
+    
+    .discovery-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .discovery-card.environment { border-left-color: #A100FF; }
+    .discovery-card.applications { border-left-color: #0066CC; }
+    .discovery-card.identities { border-left-color: #FF6B35; }
+    .discovery-card.workflows { border-left-color: #00D4AA; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content position-relative" style="z-index: 3;">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-robot me-3" style="color: #FF6B35;"></i>
+            <span style="background: linear-gradient(45deg, #ffffff, #E8F4FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                AI-Powered Discovery Engine
+            </span>
+        </h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 800px; color: #E8F4FD;">
+            Comprehensive analysis of your SailPoint IdentityIQ environment with intelligent recommendations for Identity Security Cloud migration.
+        </p>
+    </div>
+</div>
+
+<!-- Discovery Control Panel -->
+<div class="discovery-section">
+    <div class="row">
+        <div class="col-md-8">
+            <h2 class="mb-4">
+                <i class="fas fa-search me-2" style="color: #A100FF;"></i>
+                Discovery Control Panel
+            </h2>
+            
+            <!-- Connection Configuration -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header" style="background: linear-gradient(45deg, #A100FF, #0066CC); color: white;">
+                    <h5 class="mb-0"><i class="fas fa-plug me-2"></i>IIQ Environment Connection</h5>
+                </div>
+                <div class="card-body">
+                    <form id="connectionForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">IIQ Server URL</label>
+                                    <input type="url" class="form-control" placeholder="https://iiq.company.com" value="https://demo-iiq.sailpoint.com">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">API Version</label>
+                                    <select class="form-select">
+                                        <option>8.4.0</option>
+                                        <option>8.3.0</option>
+                                        <option>8.2.0</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Username</label>
+                                    <input type="text" class="form-control" placeholder="Admin User" value="spadmin">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Password</label>
+                                    <input type="password" class="form-control" placeholder="••••••••" value="demo123">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline-primary" onclick="testConnection()">
+                            <i class="fas fa-check-circle me-2"></i>Test Connection
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Discovery Options -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header" style="background: linear-gradient(45deg, #0066CC, #00D4AA); color: white;">
+                    <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Discovery Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3">Data Sources</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="discoverApps" checked>
+                                <label class="form-check-label" for="discoverApps">Applications & Connectors</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="discoverIdentities" checked>
+                                <label class="form-check-label" for="discoverIdentities">Identities & Accounts</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="discoverRoles" checked>
+                                <label class="form-check-label" for="discoverRoles">Roles & Entitlements</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="discoverWorkflows" checked>
+                                <label class="form-check-label" for="discoverWorkflows">Workflows & Policies</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3">Analysis Options</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="riskAnalysis" checked>
+                                <label class="form-check-label" for="riskAnalysis">Risk & Compliance Analysis</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="migrationReadiness" checked>
+                                <label class="form-check-label" for="migrationReadiness">Migration Readiness Assessment</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="customRules" checked>
+                                <label class="form-check-label" for="customRules">Custom Rules Analysis</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="dataMapping" checked>
+                                <label class="form-check-label" for="dataMapping">ISC Data Mapping</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Start Discovery Button -->
+            <div class="text-center">
+                <button class="btn btn-lg px-5 py-3" style="background: linear-gradient(45deg, #A100FF, #FF6B35); border: none; color: white; font-weight: 600; border-radius: 12px; box-shadow: 0 5px 20px rgba(161, 0, 255, 0.3);" onclick="startDiscovery()">
+                    <i class="fas fa-play me-2"></i>Start AI Discovery
+                </button>
+            </div>
+        </div>
+        
+        <!-- Status Panel -->
+        <div class="col-md-4">
+            <div class="sticky-top" style="top: 2rem;">
+                <h5 class="mb-3">
+                    <i class="fas fa-chart-line me-2" style="color: #0066CC;"></i>
+                    Discovery Status
+                </h5>
+                
+                <div class="discovery-card environment mb-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Environment</h6>
+                            <small class="text-muted">Connection & Version</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-warning">Pending</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="discovery-card applications mb-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Applications</h6>
+                            <small class="text-muted">0 discovered</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-secondary">Not Started</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="discovery-card identities mb-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Identities</h6>
+                            <small class="text-muted">0 discovered</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-secondary">Not Started</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="discovery-card workflows mb-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Workflows</h6>
+                            <small class="text-muted">0 discovered</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-secondary">Not Started</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Tip:</strong> Discovery typically takes 5-15 minutes depending on environment size.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Discovery Progress (Hidden by default) -->
+<div id="discoveryProgress" class="discovery-section" style="display: none;">
+    <h2 class="mb-4">
+        <i class="fas fa-spinner fa-spin me-2" style="color: #A100FF;"></i>
+        Discovery in Progress
+    </h2>
+    
+    <div class="progress-container">
+        <div class="step-indicator">
+            <div class="step active" id="step1">
+                <div class="step-circle">1</div>
+                <span class="step-label">Connect</span>
+            </div>
+            <div class="step pending" id="step2">
+                <div class="step-circle">2</div>
+                <span class="step-label">Scan</span>
+            </div>
+            <div class="step pending" id="step3">
+                <div class="step-circle">3</div>
+                <span class="step-label">Analyze</span>
+            </div>
+            <div class="step pending" id="step4">
+                <div class="step-circle">4</div>
+                <span class="step-label">Report</span>
+            </div>
+        </div>
+        
+        <div class="progress mb-3" style="height: 10px;">
+            <div class="progress-bar" id="discoveryProgressBar" style="background: linear-gradient(45deg, #A100FF, #0066CC);" role="progressbar" style="width: 0%"></div>
+        </div>
+        
+        <div id="discoveryLog" class="bg-dark text-light p-3 rounded" style="height: 300px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 0.9em;">
+            <div class="text-success">[INFO] Initializing Rex-AI-Palooza Discovery Engine...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function testConnection() {
+    // Simulate connection test
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Testing...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check me-2"></i>Connection Successful';
+        btn.className = 'btn btn-success';
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.className = 'btn btn-outline-primary';
+            btn.disabled = false;
+        }, 2000);
+    }, 2000);
+}
+
+function startDiscovery() {
+    document.getElementById('discoveryProgress').style.display = 'block';
+    
+    // Simulate discovery process
+    const steps = ['step1', 'step2', 'step3', 'step4'];
+    const log = document.getElementById('discoveryLog');
+    const progressBar = document.getElementById('discoveryProgressBar');
+    
+    let currentStep = 0;
+    let progress = 0;
+    
+    const discoveryMessages = [
+        '[INFO] Connecting to IIQ server at https://demo-iiq.sailpoint.com...',
+        '[SUCCESS] Connection established successfully',
+        '[INFO] Authenticating with admin credentials...',
+        '[SUCCESS] Authentication successful',
+        '[INFO] Starting environment discovery...',
+        '[INFO] Scanning applications and connectors...',
+        '[INFO] Found 47 applications',
+        '[INFO] Analyzing identities and accounts...',
+        '[INFO] Discovered 15,420 identities',
+        '[INFO] Processing roles and entitlements...',
+        '[INFO] Found 287 access roles',
+        '[INFO] Scanning workflows and policies...',
+        '[INFO] Discovered 18 workflows',
+        '[INFO] Running AI analysis on custom rules...',
+        '[INFO] Found 23 custom rules requiring review',
+        '[INFO] Calculating migration readiness scores...',
+        '[SUCCESS] Discovery completed successfully',
+        '[INFO] Generating comprehensive migration report...'
+    ];
+    
+    let messageIndex = 0;
+    
+    const interval = setInterval(() => {
+        if (messageIndex < discoveryMessages.length) {
+            const message = discoveryMessages[messageIndex];
+            const timestamp = new Date().toLocaleTimeString();
+            log.innerHTML += `<div class="text-info">[${timestamp}] ${message}</div>`;
+            log.scrollTop = log.scrollHeight;
+            messageIndex++;
+            
+            // Update progress
+            progress = ((messageIndex / discoveryMessages.length) * 100);
+            progressBar.style.width = progress + '%';
+            
+            // Update steps
+            if (progress > 25 && currentStep === 0) {
+                updateStep('step1', 'completed');
+                updateStep('step2', 'active');
+                currentStep = 1;
+            } else if (progress > 50 && currentStep === 1) {
+                updateStep('step2', 'completed');
+                updateStep('step3', 'active');
+                currentStep = 2;
+            } else if (progress > 75 && currentStep === 2) {
+                updateStep('step3', 'completed');
+                updateStep('step4', 'active');
+                currentStep = 3;
+            } else if (progress === 100 && currentStep === 3) {
+                updateStep('step4', 'completed');
+                
+                setTimeout(() => {
+                    window.location.href = '/discovery/results';
+                }, 2000);
+            }
+        }
+    }, 800);
+}
+
+function updateStep(stepId, status) {
+    const step = document.getElementById(stepId);
+    step.className = `step ${status}`;
+}
+</script>
+
+{% endblock %}

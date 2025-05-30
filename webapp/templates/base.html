@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Rex-AI-Palooza SailPoint IIQ to ISC Migration Platform{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #A100FF 0%, #0066CC 50%, #FF6B35 100%); box-shadow: 0 4px 15px rgba(161, 0, 255, 0.3);">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+                <div class="me-3" style="background: linear-gradient(45deg, #A100FF, #0066CC); padding: 8px 12px; border-radius: 8px; box-shadow: 0 2px 10px rgba(161, 0, 255, 0.3);">
+                    <i class="fas fa-robot" style="color: white; font-size: 1.2em;"></i>
+                </div>
+                <div>
+                    <div class="fw-bold" style="font-size: 1.1em; color: #ffffff;">Rex-AI-Palooza</div>
+                    <div style="font-size: 0.8em; color: #E8F4FD; margin-top: -2px;">SailPoint Migration Platform</div>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}" style="color: #ffffff; font-weight: 500;">
+                            <i class="fas fa-home me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('discovery_page') }}" style="color: #ffffff; font-weight: 500;">
+                            <i class="fas fa-search me-1"></i>Discovery
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('conversion_page') }}" style="color: #ffffff; font-weight: 500;">
+                            <i class="fas fa-exchange-alt me-1"></i>Migration
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('identity_mapping_page') }}" style="color: #ffffff; font-weight: 500;">
+                            <i class="fas fa-users me-1"></i>Identity Mapping
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('compliance_reports_page') }}" style="color: #ffffff; font-weight: 500;">
+                            <i class="fas fa-chart-line me-1"></i>Compliance
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('migration_roadmap_page') }}" style="color: #ffffff; font-weight: 500;">
+                            <i class="fas fa-road me-1"></i>Roadmap
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container-fluid py-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="row">
+                    <div class="col-12">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4" style="background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%); color: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-user-shield me-2"></i>Rex-AI-Palooza</h5>
+                    <p class="mb-0">Powered by AI and Identity Security Cloud</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        <i class="fas fa-copyright me-1"></i>2024 Rex-AI-Palooza. All rights reserved.
+                    </p>
+                    <small class="text-muted">Enterprise Identity Migration Platform</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

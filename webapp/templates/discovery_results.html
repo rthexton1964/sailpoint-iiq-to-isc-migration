@@ -1,0 +1,381 @@
+{% extends "base.html" %}
+
+{% block title %}Discovery Results - Rex-AI-Palooza SailPoint Migration Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .results-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(161, 0, 255, 0.1);
+        box-shadow: 0 5px 20px rgba(161, 0, 255, 0.05);
+    }
+    
+    .results-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-left: 4px solid;
+        margin-bottom: 1rem;
+    }
+    
+    .results-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .results-card.summary { border-left-color: #A100FF; }
+    .results-card.applications { border-left-color: #0066CC; }
+    .results-card.identities { border-left-color: #FF6B35; }
+    .results-card.recommendations { border-left-color: #00D4AA; }
+    
+    .stat-box {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-radius: 10px;
+        padding: 1rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    
+    .recommendation-item {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+        border-left: 3px solid #00D4AA;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content position-relative" style="z-index: 3;">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-check-circle me-3" style="color: #00D4AA;"></i>
+            <span style="background: linear-gradient(45deg, #ffffff, #E8F4FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                Discovery Complete
+            </span>
+        </h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 800px; color: #E8F4FD;">
+            Your SailPoint IdentityIQ environment has been successfully analyzed. Review the comprehensive discovery results and AI-powered migration recommendations below.
+        </p>
+    </div>
+</div>
+
+<!-- Discovery Summary -->
+<div class="results-section">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">
+                <i class="fas fa-chart-pie me-2" style="color: #A100FF;"></i>
+                Discovery Summary
+            </h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stat-box">
+                        <h3 style="color: #A100FF;">15,420</h3>
+                        <h6>Total Identities</h6>
+                        <small class="text-muted">Active Users</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-box">
+                        <h3 style="color: #0066CC;">47</h3>
+                        <h6>Applications</h6>
+                        <small class="text-muted">Connected Sources</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-box">
+                        <h3 style="color: #FF6B35;">287</h3>
+                        <h6>Access Roles</h6>
+                        <small class="text-muted">Business & IT Roles</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-box">
+                        <h3 style="color: #00D4AA;">18</h3>
+                        <h6>Workflows</h6>
+                        <small class="text-muted">Active Processes</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Results -->
+<div class="results-section">
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Applications Found -->
+            <div class="results-card applications">
+                <h4 class="mb-3">
+                    <i class="fas fa-apps me-2" style="color: #0066CC;"></i>
+                    Application Discovery Results
+                </h4>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Application</th>
+                                <th>Type</th>
+                                <th>Accounts</th>
+                                <th>ISC Compatibility</th>
+                                <th>Migration Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Active Directory</strong></td>
+                                <td>Directory</td>
+                                <td>15,420</td>
+                                <td><span class="badge bg-success">High</span></td>
+                                <td><span class="badge bg-primary">Phase 1</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>SAP HR</strong></td>
+                                <td>HR System</td>
+                                <td>12,350</td>
+                                <td><span class="badge bg-success">High</span></td>
+                                <td><span class="badge bg-primary">Phase 1</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>ServiceNow</strong></td>
+                                <td>ITSM</td>
+                                <td>8,420</td>
+                                <td><span class="badge bg-success">High</span></td>
+                                <td><span class="badge bg-info">Phase 2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Oracle Database</strong></td>
+                                <td>Database</td>
+                                <td>5,230</td>
+                                <td><span class="badge bg-warning">Medium</span></td>
+                                <td><span class="badge bg-warning">Phase 3</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Custom LDAP</strong></td>
+                                <td>Directory</td>
+                                <td>2,150</td>
+                                <td><span class="badge bg-danger">Low</span></td>
+                                <td><span class="badge bg-secondary">Phase 4</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Identity Analysis -->
+            <div class="results-card identities">
+                <h4 class="mb-3">
+                    <i class="fas fa-users me-2" style="color: #FF6B35;"></i>
+                    Identity Analysis Results
+                </h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Identity Types Discovered</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-user me-2 text-primary"></i>Employees: 12,025 (78%)</li>
+                            <li><i class="fas fa-user-tie me-2 text-info"></i>Contractors: 2,310 (15%)</li>
+                            <li><i class="fas fa-cog me-2 text-warning"></i>Service Accounts: 770 (5%)</li>
+                            <li><i class="fas fa-question-circle me-2 text-secondary"></i>Others: 315 (2%)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Key Attributes Found</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>First Name, Last Name</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Email Address</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Employee ID</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Manager Relationship</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Department, Location</li>
+                            <li><i class="fas fa-exclamation-triangle text-warning me-2"></i>23 Custom Attributes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Workflow Analysis -->
+            <div class="results-card summary">
+                <h4 class="mb-3">
+                    <i class="fas fa-project-diagram me-2" style="color: #A100FF;"></i>
+                    Workflow & Policy Analysis
+                </h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h3 style="color: #00D4AA;">12</h3>
+                            <h6>Access Request Workflows</h6>
+                            <small class="text-muted">Can be migrated to ISC</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h3 style="color: #FF6B35;">4</h3>
+                            <h6>Certification Campaigns</h6>
+                            <small class="text-muted">Require manual review</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h3 style="color: #A100FF;">2</h3>
+                            <h6>Custom Workflows</h6>
+                            <small class="text-muted">Need redesign</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recommendations Panel -->
+        <div class="col-md-4">
+            <div class="sticky-top" style="top: 2rem;">
+                <div class="results-card recommendations">
+                    <h4 class="mb-3">
+                        <i class="fas fa-lightbulb me-2" style="color: #00D4AA;"></i>
+                        AI Recommendations
+                    </h4>
+                    
+                    <div class="recommendation-item">
+                        <h6 class="text-success">
+                            <i class="fas fa-check-circle me-2"></i>High Priority
+                        </h6>
+                        <p class="mb-1">Migrate Active Directory and SAP HR in Phase 1 for maximum impact</p>
+                        <small class="text-muted">Estimated effort: 3-4 weeks</small>
+                    </div>
+                    
+                    <div class="recommendation-item">
+                        <h6 class="text-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Review Required
+                        </h6>
+                        <p class="mb-1">23 custom identity attributes need mapping validation</p>
+                        <small class="text-muted">Manual review recommended</small>
+                    </div>
+                    
+                    <div class="recommendation-item">
+                        <h6 class="text-info">
+                            <i class="fas fa-info-circle me-2"></i>Optimization
+                        </h6>
+                        <p class="mb-1">Consolidate 287 roles into 45 access profiles for ISC</p>
+                        <small class="text-muted">Will improve governance</small>
+                    </div>
+                    
+                    <div class="recommendation-item">
+                        <h6 class="text-primary">
+                            <i class="fas fa-star me-2"></i>Best Practice
+                        </h6>
+                        <p class="mb-1">Implement ISC's risk-based access reviews</p>
+                        <small class="text-muted">Enhanced security posture</small>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h6>Migration Readiness Score</h6>
+                    <div class="progress mb-2" style="height: 20px;">
+                        <div class="progress-bar" style="width: 87%; background: linear-gradient(45deg, #00D4AA, #0066CC);" role="progressbar">
+                            87%
+                        </div>
+                    </div>
+                    <small class="text-muted">Excellent readiness for migration</small>
+                </div>
+                
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('conversion_page') }}" class="btn btn-lg px-4 py-3" style="background: linear-gradient(45deg, #A100FF, #FF6B35); border: none; color: white; font-weight: 600; border-radius: 12px; box-shadow: 0 5px 20px rgba(161, 0, 255, 0.3);">
+                        <i class="fas fa-rocket me-2"></i>Start Migration
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="results-section">
+    <div class="text-center">
+        <div class="btn-group" role="group">
+            <a href="{{ url_for('discovery_page') }}" class="btn btn-outline-primary btn-lg px-4 py-3">
+                <i class="fas fa-redo me-2"></i>Run New Discovery
+            </a>
+            <button class="btn btn-success btn-lg px-4 py-3" onclick="exportResults()">
+                <i class="fas fa-download me-2"></i>Export Results
+            </button>
+            <a href="{{ url_for('identity_mapping_page') }}" class="btn btn-warning btn-lg px-4 py-3">
+                <i class="fas fa-project-diagram me-2"></i>Review Mappings
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+function exportResults() {
+    // Simulate export
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Exporting...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check me-2"></i>Export Complete';
+        
+        // Create a download link for demo
+        const reportData = `Rex-AI-Palooza Discovery Report
+Generated: ${new Date().toLocaleString()}
+
+DISCOVERY SUMMARY
+=================
+Total Identities: 15,420
+Applications: 47
+Access Roles: 287
+Workflows: 18
+
+APPLICATIONS DISCOVERED
+=====================
+1. Active Directory (Directory) - 15,420 accounts - High ISC Compatibility
+2. SAP HR (HR System) - 12,350 accounts - High ISC Compatibility  
+3. ServiceNow (ITSM) - 8,420 accounts - High ISC Compatibility
+4. Oracle Database (Database) - 5,230 accounts - Medium ISC Compatibility
+5. Custom LDAP (Directory) - 2,150 accounts - Low ISC Compatibility
+
+IDENTITY ANALYSIS
+================
+- Employees: 12,025 (78%)
+- Contractors: 2,310 (15%)
+- Service Accounts: 770 (5%)
+- Others: 315 (2%)
+
+Key attributes found: First Name, Last Name, Email, Employee ID, Manager, Department, Location
+Custom attributes requiring review: 23
+
+MIGRATION RECOMMENDATIONS
+========================
+1. HIGH PRIORITY: Migrate Active Directory and SAP HR in Phase 1
+2. REVIEW REQUIRED: 23 custom identity attributes need mapping validation
+3. OPTIMIZATION: Consolidate 287 roles into 45 access profiles for ISC
+4. BEST PRACTICE: Implement ISC's risk-based access reviews
+
+Migration Readiness Score: 87%
+Estimated Timeline: 8-12 weeks for complete migration`;
+
+        const downloadLink = document.createElement('a');
+        downloadLink.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(reportData);
+        downloadLink.download = 'rex_ai_discovery_report.txt';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }, 2000);
+    }, 2000);
+}
+</script>
+
+{% endblock %}
