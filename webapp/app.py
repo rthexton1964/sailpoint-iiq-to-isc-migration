@@ -53,6 +53,7 @@ isc_capabilities = {
     'access_management': 95,
     'privileged_access': 92,
     'cloud_infrastructure': 96,
+    'compliance_reporting': 89,
     'ai_recommendations': 94
 }
 
